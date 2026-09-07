@@ -1,7 +1,7 @@
 import { Button } from "@mantine/core";
 import type { CSSProperties, ReactNode } from "react";
 
-type SocialProvider = 'google' | 'kakao' | 'naver';
+type SocialProvider = 'google' | 'kakao';
 
 type SocialBrand = {
   label: string;
@@ -43,15 +43,6 @@ const KAKAO_MARK = (
   </svg>
 );
 
-const NAVER_MARK = (
-  <svg width={16} height={16} viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-    <path
-      fill="#FFFFFF"
-      d="M13.5615 10.7014L6.16571 0H0V20H6.43848V9.29804L13.8343 20H20V0H13.5615V10.7014Z"
-    />
-  </svg>
-);
-
 const SOCIAL_BRANDS: Record<SocialProvider, SocialBrand> = {
   google: {
     label: 'Google 계정으로 로그인',
@@ -69,14 +60,6 @@ const SOCIAL_BRANDS: Record<SocialProvider, SocialBrand> = {
     color: 'rgba(0, 0, 0, 0.85)',
     border: '1px solid transparent',
   },
-  naver: {
-    label: '네이버 로그인',
-    mark: NAVER_MARK,
-    background: '#03c75a',
-    hover: '#02b351',
-    color: '#ffffff',
-    border: '1px solid transparent',
-  },
 };
 
 /** 마크 폭이 달라도 라벨이 같은 위치에 오도록 고정 폭 박스에 담는다 */
@@ -89,17 +72,15 @@ const MARK_BOX: CSSProperties = {
 
 type SocialLoginButtonProps = {
   provider: SocialProvider;
-  disabled?: boolean;
 };
 
-export const SocialLoginButton = ({ provider, disabled = false }: SocialLoginButtonProps) => {
+export const SocialLoginButton = ({ provider }: SocialLoginButtonProps) => {
   const brand = SOCIAL_BRANDS[provider];
 
   return (
     <Button
       type="submit"
       fullWidth
-      disabled={disabled}
       justify="space-between"
       h={48}
       px={16}
@@ -108,9 +89,10 @@ export const SocialLoginButton = ({ provider, disabled = false }: SocialLoginBut
       rightSection={<span style={MARK_BOX} />}
       styles={{
         root: {
+          // Mantine varsResolver가 --button-color를 항상 덮어쓰므로 색상은 직접 지정한다
+          color: brand.color,
           '--button-bg': brand.background,
           '--button-hover': brand.hover,
-          '--button-color': brand.color,
           '--button-bd': brand.border,
           maxWidth: 320,
           margin: '0 auto',

@@ -11,8 +11,6 @@ export const metadata: Metadata = {
 import Link from "next/link";
 
 const SignInPage = () => {
-  const isNaverEnabled = Boolean(process.env.NAVER_CLIENT_ID && process.env.NAVER_CLIENT_SECRET);
-
   return (
     <Flex
       px="md"
@@ -65,19 +63,6 @@ const SignInPage = () => {
             >
               <SocialLoginButton provider="kakao" />
             </form>
-
-            {isNaverEnabled ? (
-              <form
-                action={async () => {
-                  'use server';
-                  await signIn('naver', { redirectTo: '/dashboard' });
-                }}
-              >
-                <SocialLoginButton provider="naver" />
-              </form>
-            ) : (
-              <SocialLoginButton provider="naver" disabled />
-            )}
           </Stack>
 
           <Divider />
