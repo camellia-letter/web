@@ -1,17 +1,14 @@
 import { signIn } from "@/auth";
 import { SignInHelpDialog } from "@/components/SignInHelpDialog";
-import { Anchor, Button, Divider, Flex, Paper, Stack, Text, Title } from "@mantine/core";
+import { SocialLoginButton } from "@/components/auth/SocialLoginButton";
+import { Anchor, Divider, Flex, Paper, Stack, Text, Title } from "@mantine/core";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: '로그인 - Camellia Letter',
   description: '소셜 계정으로 간편하게 로그인하세요',
 };
-import { IconBrandGoogle } from "@tabler/icons-react";
 import Link from "next/link";
-import Image from "next/image";
-import KaKaoLogin from "@/assets/kakao_login.png";
-import NaverLogin from "@/assets/naver_login.png";
 
 const SignInPage = () => {
   const isNaverEnabled = Boolean(process.env.NAVER_CLIENT_ID && process.env.NAVER_CLIENT_SECRET);
@@ -57,23 +54,7 @@ const SignInPage = () => {
                 await signIn('google', { redirectTo: '/dashboard' });
               }}
             >
-              <Button
-                type="submit"
-                variant="default"
-                size="md"
-                fullWidth
-                leftSection={<IconBrandGoogle size={20} stroke={1.8} />}
-                styles={{
-                  root: {
-                    height: 48,
-                    borderColor: '#e2e8f0',
-                    backgroundColor: '#ffffff',
-                    color: '#334155',
-                  },
-                }}
-              >
-                Google로 계속하기
-              </Button>
+              <SocialLoginButton provider="google" />
             </form>
 
             <form
@@ -82,29 +63,7 @@ const SignInPage = () => {
                 await signIn('kakao', { redirectTo: '/dashboard' });
               }}
             >
-              <button
-                type="submit"
-                aria-label="카카오로 로그인"
-                style={{
-                  display: 'block',
-                  width: '100%',
-                  maxWidth: 320,
-                  margin: '0 auto',
-                  padding: 0,
-                  border: 'none',
-                  background: 'transparent',
-                  cursor: 'pointer',
-                }}
-              >
-                <Image
-                  src={KaKaoLogin}
-                  alt="카카오 로그인"
-                  style={{
-                    width: '100%',
-                    height: 'auto',
-                  }}
-                />
-              </button>
+              <SocialLoginButton provider="kakao" />
             </form>
 
             {isNaverEnabled ? (
@@ -114,58 +73,10 @@ const SignInPage = () => {
                   await signIn('naver', { redirectTo: '/dashboard' });
                 }}
               >
-                <button
-                  type="submit"
-                  aria-label="네이버로 로그인"
-                  style={{
-                    display: 'block',
-                    width: '100%',
-                    maxWidth: 320,
-                    margin: '0 auto',
-                    padding: 0,
-                    border: 'none',
-                    background: 'transparent',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <Image
-                    src={NaverLogin}
-                    alt="네이버 로그인"
-                    style={{
-                      display: 'block',
-                      width: '100%',
-                      height: 'auto',
-                    }}
-                  />
-                </button>
+                <SocialLoginButton provider="naver" />
               </form>
             ) : (
-              <button
-                type="button"
-                aria-label="네이버 로그인 준비 중"
-                disabled
-                style={{
-                  display: 'block',
-                  width: '100%',
-                  maxWidth: 320,
-                  margin: '0 auto',
-                  padding: 0,
-                  border: 'none',
-                  background: 'transparent',
-                  cursor: 'not-allowed',
-                  opacity: 0.7,
-                }}
-              >
-                <Image
-                  src={NaverLogin}
-                  alt="네이버 로그인"
-                  style={{
-                    display: 'block',
-                    width: '100%',
-                    height: 'auto',
-                  }}
-                />
-              </button>
+              <SocialLoginButton provider="naver" disabled />
             )}
           </Stack>
 
