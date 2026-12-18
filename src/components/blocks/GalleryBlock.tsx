@@ -16,6 +16,7 @@ import { Carousel } from "@mantine/carousel";
 import Image from "next/image";
 import { useTheme } from "@/contexts/ThemeContext";
 import { withAlpha } from "@/lib/themeUtils";
+import { useThumbnailSource } from "@/hooks/useThumbnailSource";
 
 interface GalleryImage {
   url: string;
@@ -43,6 +44,8 @@ const GalleryImageItem = memo(
     borderRadius: string;
   }) => {
     const isExternalUrl = image.url.startsWith('http');
+    // 격자 셀은 작게 보이므로 목록용 썸네일을 먼저 쓰고, 없으면 원본으로 다시 시도한다(라이트박스는 원본)
+    const { source, handleError } = useThumbnailSource(image.url);
 
     return (
       <button
@@ -61,12 +64,14 @@ const GalleryImageItem = memo(
           >
             {isExternalUrl ? (
               <Image
-                src={image.url}
+                src={source}
                 alt={image.caption || `갤러리 이미지 ${index + 1}`}
                 fill
                 sizes="(max-width: 768px) 50vw, 33vw"
                 style={{ objectFit: 'cover' }}
                 unoptimized
+                // next/image는 하이드레이션 전에 난 실패도 마운트 후 src를 다시 지정해 onError로 알려준다
+                onError={() => handleError(source)}
               />
             ) : (
               <Image
