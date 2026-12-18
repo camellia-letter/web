@@ -4,6 +4,7 @@ import Kakao from "next-auth/providers/kakao";
 import Naver from "next-auth/providers/naver";
 import { logError } from "@/lib/api";
 import { internalApiHeaders } from "@/lib/internalApi";
+import { isOAuthEmailVerified } from "@/lib/oauthEmail";
 
 interface KakaoProfile {
   id: number;
@@ -70,7 +71,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     ...(naverProvider ? [naverProvider] : []),
   ],
   callbacks: {
-    async signIn({ user, account }) {
+    async signIn({ user, account, profile }) {
       // API에 사용자 정보 전송하여 DB 저장
       try {
         const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/oauth-signin`, {
@@ -80,6 +81,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             provider: account?.provider,
             providerAccountId: account?.providerAccountId,
             email: user.email,
+            // api는 이 값이 true일 때만 같은 이메일의 기존 계정에 연결한다
+            emailVerified: isOAuthEmailVerified(account?.provider, profile),
             name: user.name,
             image: user.image,
           }),
