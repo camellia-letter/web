@@ -3,6 +3,7 @@ import {
   Box,
   Button,
   Container,
+  Flex,
   Group,
   SimpleGrid,
   Stack,
@@ -15,6 +16,7 @@ import {
   IconMessageShare,
   IconPhoto,
 } from "@tabler/icons-react";
+import Image from "next/image";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { Header } from "@/components/layout/Header";
@@ -57,8 +59,11 @@ const blockGroups = [
   },
 ];
 
-// 공개해도 되는 실제 청첩장이 정해지면 환경 변수로 지정한다. 없으면 샘플 링크를 보여주지 않는다
-const sampleInvitationId = process.env.SAMPLE_INVITATION_ID;
+// 운영에 공개된 샘플 청첩장
+const sampleInvitations = [
+  { href: '/invitation/sample', label: '샘플 1 보기' },
+  { href: '/invitation/azalea', label: '샘플 2 보기' },
+];
 
 const Home = async () => {
   const session = await auth();
@@ -69,33 +74,62 @@ const Home = async () => {
 
       <Box component="main" pt="4rem">
         <Box component="section" bg="var(--cl-color-paper)">
-          <Container size="lg" py={{ base: '4rem', md: '7rem' }}>
-            <Stack gap="lg" maw="34rem" align="flex-start">
-              <Title
-                order={1}
-                size="clamp(2rem, 5vw, 3rem)"
-                ff="var(--font-maru-buri)"
-                fw={600}
-                lh={1.25}
-                c="var(--cl-color-ink)"
-                style={{ letterSpacing: '-0.02em', textWrap: 'balance' }}
-              >
-                필요한 섹션만 골라 만드는 모바일 청첩장
-              </Title>
-              <Text size="lg" c="var(--cl-color-ink-muted)">
-                갤러리, 지도, 계좌, 방명록, 참석 여부를 블록으로 넣고 카카오톡 링크로 보내요.
-              </Text>
-              <Group gap="lg" mt="sm">
-                <Button component={Link} href="/auth/signin" size="lg">
+          <Container size="lg" py={{ base: '4rem', md: '6rem' }}>
+            <Flex
+              direction={{ base: 'column', md: 'row' }}
+              align={{ base: 'flex-start', md: 'center' }}
+              justify="space-between"
+              gap={{ base: '3rem', md: '4rem' }}
+            >
+              <Stack gap="lg" maw="34rem" align="flex-start">
+                <Title
+                  order={1}
+                  size="clamp(2rem, 5vw, 3rem)"
+                  ff="var(--font-maru-buri)"
+                  fw={600}
+                  lh={1.25}
+                  c="var(--cl-color-ink)"
+                  style={{ letterSpacing: '-0.02em', textWrap: 'balance', wordBreak: 'keep-all' }}
+                >
+                  필요한 섹션만 골라 만드는 모바일 청첩장
+                </Title>
+                <Text size="lg" c="var(--cl-color-ink-muted)">
+                  갤러리, 지도, 계좌, 방명록, 참석 여부를 블록으로 넣고 카카오톡 링크로 보내요.
+                </Text>
+                <Button component={Link} href="/auth/signin" size="lg" mt="sm">
                   청첩장 만들기
                 </Button>
-                {sampleInvitationId && (
-                  <Anchor component={Link} href={`/invitation/${sampleInvitationId}`} fw={500}>
-                    샘플 청첩장 보기
-                  </Anchor>
-                )}
-              </Group>
-            </Stack>
+                <Group gap="md">
+                  {sampleInvitations.map((sample) => (
+                    <Anchor key={sample.href} component={Link} href={sample.href} fw={500}>
+                      {sample.label}
+                    </Anchor>
+                  ))}
+                </Group>
+              </Stack>
+
+              <Box component="figure" m={0} w={{ base: '100%', xs: 300 }} maw={300}>
+                <Text component="figcaption" size="sm" fw={500} c="var(--cl-color-ink-muted)" mb="xs">
+                  샘플
+                </Text>
+                <Anchor component={Link} href={sampleInvitations[0].href} display="block">
+                  <Image
+                    src="/landing/sample-invitation.webp"
+                    width={775}
+                    height={1568}
+                    sizes="300px"
+                    priority
+                    alt="샘플 청첩장 첫 화면. 강건우 & 정유리 이름 아래 노을 진 바닷가의 신랑 신부 사진, 2027년 1월 9일 토 오후 1시 더링크서울 5층 가든홀 안내와 인사말이 보인다."
+                    style={{
+                      width: '100%',
+                      height: 'auto',
+                      border: '1px solid var(--cl-color-line)',
+                      borderRadius: 'var(--mantine-radius-lg)',
+                    }}
+                  />
+                </Anchor>
+              </Box>
+            </Flex>
           </Container>
         </Box>
 
