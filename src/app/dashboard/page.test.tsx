@@ -1,0 +1,48 @@
+import { describe, it, expect, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { MantineProvider } from "@mantine/core";
+import { HEADER_HEIGHT } from "@/components/layout/Header";
+import DashboardPage from "./page";
+
+vi.mock("@/auth", () => ({
+  auth: vi.fn().mockResolvedValue({
+    user: { id: "user-1", name: "예시 사용자" },
+    expires: "2099-01-01",
+  }),
+  signOut: vi.fn(),
+}));
+
+vi.mock("next/navigation", () => ({
+  redirect: vi.fn(),
+}));
+
+vi.mock("@/lib/api", () => ({
+  getUserStatus: vi.fn().mockResolvedValue({ status: "APPROVED" }),
+  exchangeSessionForJwt: vi.fn().mockResolvedValue(null),
+  getInvitations: vi.fn().mockResolvedValue([]),
+}));
+
+describe("대시보드 페이지", () => {
+  it("고정 헤더 높이만큼 본문 위에 여백을 둬 제목이 가려지지 않는다", async () => {
+    const page = await DashboardPage();
+    render(<MantineProvider>{page}</MantineProvider>);
+
+    const title = screen.getByRole("heading", { level: 1, name: "내 청첩장" });
+    const header = screen.getByRole("banner");
+
+    // 제목을 감싼 요소 중 하나가 헤더 높이만큼 위 여백을 가져야 한다(헤더 자체는 제외)
+    const offsetAncestor = (() => {
+      let node: HTMLElement | null = title.parentElement;
+      while (node) {
+        if (!header.contains(node) && node.style.paddingTop.includes(HEADER_HEIGHT)) {
+          return node;
+        }
+        node = node.parentElement;
+      }
+      return null;
+    })();
+
+    expect(offsetAncestor).not.toBeNull();
+    expect(offsetAncestor?.contains(header)).toBe(true);
+  });
+});

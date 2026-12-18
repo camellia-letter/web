@@ -22,7 +22,7 @@ import {
 import { IconPlus } from "@tabler/icons-react";
 import { getInvitations, exchangeSessionForJwt, getUserStatus } from "@/lib/api";
 import type { Invitation } from "@camellia-letter/shared-types";
-import { Header } from "@/components/layout/Header";
+import { Header, HEADER_HEIGHT } from "@/components/layout/Header";
 import { InvitationCover } from "@/components/dashboard/InvitationCover";
 import { PendingApprovalScreen } from "@/components/auth/PendingApprovalScreen";
 import { RejectedScreen } from "@/components/auth/RejectedScreen";
@@ -200,7 +200,7 @@ const DashboardPage = async () => {
   const invitations = await getInvitations(adminJwt);
 
   return (
-    <Flex direction="column" mih="100vh" bg="var(--cl-color-paper)">
+    <Flex direction="column" mih="100vh" pt={HEADER_HEIGHT} bg="var(--cl-color-paper)">
       <Header variant="dashboard" session={session} />
 
       <Container size="xl" py={48} style={{ flex: 1, width: '100%' }}>

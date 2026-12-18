@@ -19,7 +19,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { auth } from "@/auth";
-import { Header } from "@/components/layout/Header";
+import { Header, HEADER_HEIGHT } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
 const blockGroups = [
@@ -72,7 +72,7 @@ const Home = async () => {
     <>
       <Header variant="landing" session={session} />
 
-      <Box component="main" pt="4rem">
+      <Box component="main" pt={HEADER_HEIGHT}>
         <Box component="section" bg="var(--cl-color-paper)">
           <Container size="lg" py={{ base: '4rem', md: '6rem' }}>
             <Flex
