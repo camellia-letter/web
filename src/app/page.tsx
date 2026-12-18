@@ -85,7 +85,6 @@ const Home = async () => {
                 <Title
                   order={1}
                   size="clamp(2rem, 5vw, 3rem)"
-                  ff="var(--font-maru-buri)"
                   fw={600}
                   lh={1.25}
                   c="var(--cl-color-ink)"
@@ -138,7 +137,6 @@ const Home = async () => {
             <Title
               order={2}
               size="1.75rem"
-              ff="var(--font-maru-buri)"
               fw={600}
               c="var(--cl-color-ink)"
             >

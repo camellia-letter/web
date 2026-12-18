@@ -38,6 +38,13 @@ const dark: MantineColorsTuple = [
   '#101113',
 ];
 
+// 서비스 화면(랜딩·로그인·대시보드·헤더·푸터) 글꼴 토큰. 폰트 파일은 src/lib/fonts.ts에서 한 번만 로드한다
+// 청첩장 영역은 사용자가 고른 테마 폰트를 쓰며 ThemedContent가 이 값을 덮는다
+export const fontTokens = {
+  body: "var(--font-pretendard), 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif",
+  heading: "var(--font-maru-buri), 'AppleMyungjo', serif",
+} as const;
+
 export const theme = createTheme({
   colors: { camellia, dark },
   primaryColor: 'camellia',
@@ -47,9 +54,13 @@ export const theme = createTheme({
     md: rem(8),
     lg: rem(12),
   },
-  fontFamily: 'var(--font-maru-buri)',
+  // 본문 Pretendard, 제목 마루부리. Mantine이 --mantine-font-family(-headings) CSS 변수로 내보낸다
+  fontFamily: fontTokens.body,
   headings: {
-    fontFamily: 'var(--font-maru-buri)',
+    fontFamily: fontTokens.heading,
+  },
+  lineHeights: {
+    md: '1.6',
   },
 });
 

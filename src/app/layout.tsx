@@ -9,7 +9,7 @@ import "./globals.css";
 import { KakaoScript } from "@/components/KakaoScript";
 import { ToastProvider } from "@/components/ui/Toast";
 import { AppProvider } from "@/components/providers/AppProvider";
-import { maruBuri, notoSans, notoSerif, gowunBatang, nanumMyeongjo } from "@/lib/fonts";
+import { maruBuri, pretendard, notoSerif, gowunBatang, nanumMyeongjo } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   title: 'CamelliaLetter',
@@ -21,13 +21,13 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
     <html
       lang="ko"
       {...mantineHtmlProps}
-      className={`${maruBuri.variable} ${notoSans.variable} ${notoSerif.variable} ${gowunBatang.variable} ${nanumMyeongjo.variable}`}
+      className={`${maruBuri.variable} ${pretendard.variable} ${notoSerif.variable} ${gowunBatang.variable} ${nanumMyeongjo.variable}`}
     >
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <ColorSchemeScript />
       </head>
-      <body className={maruBuri.className}>
+      <body>
         <AppProvider>
           <ToastProvider>{children}</ToastProvider>
         </AppProvider>

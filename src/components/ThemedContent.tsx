@@ -58,6 +58,9 @@ const ThemedContentInner = ({ invitation, invitationUrl }: ThemedContentProps) =
           // Mantine Title·입력 요소는 이 변수를 쓰므로 청첩장 안에서는 사용자가 고른 폰트로 맞춘다
           '--mantine-font-family': fontFamily,
           '--mantine-font-family-headings': fontFamily,
+          // 서비스 화면 행간(1.6)을 청첩장에 적용하지 않고 Mantine 기본값을 유지한다
+          '--mantine-line-height': '1.55',
+          '--mantine-line-height-md': '1.55',
           backgroundColor: colors.background,
         } as React.CSSProperties}
       >

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { brand, camellia, theme } from './theme';
+import { brand, camellia, fontTokens, theme } from './theme';
 
 // WCAG 2.x 상대 휘도와 대비
 const toLinear = (channel: number) =>
@@ -29,6 +29,14 @@ describe('brand theme', () => {
     expect(camellia).toHaveLength(10);
     expect(camellia[6]).toBe('#A8323A');
     expect(theme.primaryColor).toBe('camellia');
+  });
+
+  it('서비스 본문은 Pretendard, 제목은 마루부리 토큰을 쓴다', () => {
+    expect(theme.fontFamily).toBe(fontTokens.body);
+    expect(theme.headings?.fontFamily).toBe(fontTokens.heading);
+    expect(fontTokens.body.startsWith('var(--font-pretendard)')).toBe(true);
+    expect(fontTokens.body).toContain('sans-serif');
+    expect(fontTokens.heading.startsWith('var(--font-maru-buri)')).toBe(true);
   });
 
   it.each([
