@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: '로그인 - Camellia Letter',
   description: '소셜 계정으로 간편하게 로그인하세요',
 };
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 
 const SignInPage = () => {
   return (

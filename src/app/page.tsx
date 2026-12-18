@@ -24,7 +24,7 @@ import {
   IconRoute,
   IconWallet,
 } from "@tabler/icons-react";
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { auth } from "@/auth";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
