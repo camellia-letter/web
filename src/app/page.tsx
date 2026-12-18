@@ -74,6 +74,7 @@ const Home = async () => {
               <Title
                 order={1}
                 size="clamp(2rem, 5vw, 3rem)"
+                ff="var(--font-maru-buri)"
                 fw={600}
                 lh={1.25}
                 c="var(--cl-color-ink)"
@@ -100,7 +101,13 @@ const Home = async () => {
 
         <Container component="section" id="features" size="lg" py={{ base: '4rem', md: '6rem' }}>
           <Stack gap="2.5rem">
-            <Title order={2} size="1.75rem" fw={600} c="var(--cl-color-ink)">
+            <Title
+              order={2}
+              size="1.75rem"
+              ff="var(--font-maru-buri)"
+              fw={600}
+              c="var(--cl-color-ink)"
+            >
               청첩장에 넣을 수 있는 블록
             </Title>
             <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="2.5rem" verticalSpacing="2.5rem">
