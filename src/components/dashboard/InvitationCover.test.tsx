@@ -47,6 +47,30 @@ describe('InvitationCover', () => {
     expect(screen.queryByTestId('invitation-cover-fallback')).not.toBeInTheDocument();
   });
 
+  it('화면 밖 카드의 사진은 가까워질 때 받고 비동기로 디코딩한다', () => {
+    renderCover(makeInvitation({ mainImageUrl: 'https://cdn.example/main.jpg' }));
+
+    const image = screen.getByRole('img', { name: '김민준 ♥ 이서연 청첩장 대표 사진' });
+    expect(image).toHaveAttribute('loading', 'lazy');
+    expect(image).toHaveAttribute('decoding', 'async');
+  });
+
+  it('지연 로딩으로 아직 받지 않은 사진은 실패로 보지 않는다', () => {
+    // 아직 요청 전인 img는 complete가 false이고 naturalWidth가 0이다
+    const complete = vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false);
+    const naturalWidth = vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(0);
+
+    try {
+      renderCover(makeInvitation({ mainImageUrl: 'https://cdn.example/main.jpg' }));
+
+      expect(screen.getByRole('img', { name: '김민준 ♥ 이서연 청첩장 대표 사진' })).toBeInTheDocument();
+      expect(screen.queryByTestId('invitation-cover-fallback')).not.toBeInTheDocument();
+    } finally {
+      complete.mockRestore();
+      naturalWidth.mockRestore();
+    }
+  });
+
   it('mainImageUrl이 없으면 HERO 블록 사진을 사이트 주소와 합쳐 보여준다', () => {
     renderCover(makeInvitation({ blocks: [heroBlock('/uploads/hero.jpg')] }));
 
