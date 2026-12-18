@@ -131,6 +131,7 @@ export const GalleryBlock = ({ data }: GalleryBlockProps) => {
         centered
         size="xl"
         withCloseButton
+        removeScrollProps={{ allowPinchZoom: true }}
         overlayProps={{ backgroundOpacity: 0.85, blur: 2 }}
         styles={{
           content: { backgroundColor: colors.background },
@@ -144,6 +145,7 @@ export const GalleryBlock = ({ data }: GalleryBlockProps) => {
           <Carousel
             initialSlide={selectedImageIndex}
             styles={{
+              viewport: { touchAction: 'pan-y pinch-zoom' },
               control: {
                 backgroundColor: withAlpha(colors.primary, 0.3),
                 border: 'none',
