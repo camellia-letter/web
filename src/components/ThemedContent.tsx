@@ -56,8 +56,11 @@ const ThemedContentInner = ({ invitation, invitationUrl }: ThemedContentProps) =
           margin: '0 auto',
           width: '100%',
           fontFamily,
+          // Mantine Title·입력 요소는 이 변수를 쓰므로 청첩장 안에서는 사용자가 고른 폰트로 맞춘다
+          '--mantine-font-family': fontFamily,
+          '--mantine-font-family-headings': fontFamily,
           backgroundColor: colors.background,
-        }}
+        } as React.CSSProperties}
       >
         {blocks.length > 0 ? (
           <BlockRenderer blocks={blocks} invitation={invitation} />
