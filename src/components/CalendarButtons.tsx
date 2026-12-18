@@ -1,8 +1,9 @@
 'use client';
 
 import { Button, Stack } from "@mantine/core";
-import { IconBrandApple, IconBrandGoogle, IconMessageCircle } from "@tabler/icons-react";
+import { IconBrandApple, IconBrandGoogle, IconCalendar } from "@tabler/icons-react";
 import { safeParseDate } from "@/lib/dateUtils";
+import { useTheme } from "@/contexts/ThemeContext";
 
 interface CalendarButtonsProps {
   groomName: string;
@@ -19,6 +20,7 @@ export const CalendarButtons = ({
   venue,
   venueAddress,
 }: CalendarButtonsProps) => {
+  const { borderRadius } = useTheme();
   const title = `${groomName} ♥ ${brideName} 결혼식`;
   const location = `${venue}, ${venueAddress}`;
   const description = `${groomName}님과 ${brideName}님의 결혼식에 초대합니다.`;
@@ -105,7 +107,7 @@ export const CalendarButtons = ({
       <Button
         onClick={handleGoogleCalendar}
         variant="default"
-        radius="xl"
+        radius={borderRadius}
         size="md"
         fullWidth
         leftSection={<IconBrandGoogle size={20} stroke={1.8} />}
@@ -115,10 +117,10 @@ export const CalendarButtons = ({
 
       <Button
         onClick={handleNaverCalendar}
-        radius="xl"
+        radius={borderRadius}
         size="md"
         fullWidth
-        leftSection={<IconMessageCircle size={20} stroke={1.8} />}
+        leftSection={<IconCalendar size={20} stroke={1.8} />}
         styles={{
           root: {
             backgroundColor: '#03C75A',
@@ -131,7 +133,7 @@ export const CalendarButtons = ({
 
       <Button
         onClick={handleDownloadICS}
-        radius="xl"
+        radius={borderRadius}
         size="md"
         fullWidth
         color="dark"

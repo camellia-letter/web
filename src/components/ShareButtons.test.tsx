@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MantineProvider } from "@mantine/core";
+import { DEFAULT_THEME } from "@camellia-letter/shared-types";
 import { ShareButtons } from "./ShareButtons";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 
 // Toast mock
 vi.mock('./ui/Toast', () => ({
@@ -66,5 +68,18 @@ describe('ShareButtons', () => {
 
     const kakaoButton = screen.getByRole('button', { name: '카카오톡으로 공유하기' });
     expect(kakaoButton).toBeDisabled();
+  });
+
+  it('테마에서 고른 모서리 둥글기를 버튼에 적용한다', () => {
+    render(
+      <MantineProvider>
+        <ThemeProvider theme={{ ...DEFAULT_THEME, borderRadius: 'none' }}>
+          <ShareButtons {...mockProps} />
+        </ThemeProvider>
+      </MantineProvider>,
+    );
+
+    const copyButton = screen.getByRole('button', { name: '링크 복사하기' });
+    expect(copyButton.style.getPropertyValue('--button-radius')).toBe('0rem');
   });
 });

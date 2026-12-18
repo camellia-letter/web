@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { Button, Stack } from '@mantine/core';
-import { IconCopy, IconMessageCircle } from '@tabler/icons-react';
+import { IconCopy } from '@tabler/icons-react';
 import { trackShare } from '@/lib/api';
 import { useToast } from '@/components/ui/Toast';
+import { KAKAO_MARK } from '@/components/auth/SocialLoginButton';
+import { useTheme } from '@/contexts/ThemeContext';
 
 interface ShareButtonsProps {
   invitationId: string;
@@ -28,6 +30,7 @@ export const ShareButtons = ({
 }: ShareButtonsProps) => {
   const [isKakaoReady, setIsKakaoReady] = useState(false);
   const { addToast } = useToast();
+  const { borderRadius } = useTheme();
 
   useEffect(() => {
     let timerId: ReturnType<typeof setTimeout>;
@@ -155,10 +158,10 @@ export const ShareButtons = ({
       <Button
         onClick={handleKakaoShare}
         disabled={!isKakaoReady}
-        radius="xl"
+        radius={borderRadius}
         size="md"
         fullWidth
-        leftSection={<IconMessageCircle size={20} stroke={1.8} />}
+        leftSection={KAKAO_MARK}
         styles={{
           root: {
             backgroundColor: '#FEE500',
@@ -172,7 +175,7 @@ export const ShareButtons = ({
       <Button
         onClick={handleCopyLink}
         variant="default"
-        radius="xl"
+        radius={borderRadius}
         size="md"
         fullWidth
         leftSection={<IconCopy size={20} stroke={1.8} />}
