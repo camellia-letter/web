@@ -1,8 +1,8 @@
-import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, it, expect, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MantineProvider } from "@mantine/core";
 import type { Invitation, InvitationBlock } from "@camellia-letter/shared-types";
-import { InvitationCover, getCoverImageUrl } from "./InvitationCover";
+import { InvitationCover } from "./InvitationCover";
 
 const EMOJI = /\p{Extended_Pictographic}/u;
 const BASE_URL = 'https://camellia.example';
@@ -38,49 +38,6 @@ const renderCover = (invitation: Invitation) =>
     </MantineProvider>,
   );
 
-describe('getCoverImageUrl', () => {
-  it('mainImageUrl이 있으면 그 주소를 쓴다', () => {
-    const invitation = makeInvitation({
-      mainImageUrl: 'https://cdn.example/main.jpg',
-      blocks: [heroBlock('https://cdn.example/hero.jpg')],
-    });
-
-    expect(getCoverImageUrl(invitation, BASE_URL)).toBe('https://cdn.example/main.jpg');
-  });
-
-  it('mainImageUrl이 없으면 순서가 가장 앞선 HERO 블록 사진을 쓴다', () => {
-    const invitation = makeInvitation({
-      blocks: [heroBlock('https://cdn.example/second.jpg', 5), heroBlock('https://cdn.example/first.jpg', 2)],
-    });
-
-    expect(getCoverImageUrl(invitation, BASE_URL)).toBe('https://cdn.example/first.jpg');
-  });
-
-  it('비어 있는 HERO 사진은 건너뛴다', () => {
-    const invitation = makeInvitation({
-      blocks: [heroBlock('', 1), heroBlock('https://cdn.example/hero.jpg', 2)],
-    });
-
-    expect(getCoverImageUrl(invitation, BASE_URL)).toBe('https://cdn.example/hero.jpg');
-  });
-
-  it('상대 경로에는 baseUrl을 붙인다', () => {
-    const invitation = makeInvitation({ mainImageUrl: '/uploads/main.jpg' });
-
-    expect(getCoverImageUrl(invitation, BASE_URL)).toBe(`${BASE_URL}/uploads/main.jpg`);
-  });
-
-  it('blocks가 배열이 아니어도 깨지지 않는다', () => {
-    const invitation = makeInvitation({ blocks: {} as unknown as InvitationBlock[] });
-
-    expect(getCoverImageUrl(invitation, BASE_URL)).toBeNull();
-  });
-
-  it('사진이 하나도 없으면 null', () => {
-    expect(getCoverImageUrl(makeInvitation(), BASE_URL)).toBeNull();
-  });
-});
-
 describe('InvitationCover', () => {
   it('사진이 있으면 화면 내용을 설명하는 alt로 대표 사진을 보여준다', () => {
     renderCover(makeInvitation({ mainImageUrl: 'https://cdn.example/main.jpg' }));
@@ -88,6 +45,15 @@ describe('InvitationCover', () => {
     const image = screen.getByRole('img', { name: '김민준 ♥ 이서연 청첩장 대표 사진' });
     expect(image).toHaveAttribute('src', 'https://cdn.example/main.jpg');
     expect(screen.queryByTestId('invitation-cover-fallback')).not.toBeInTheDocument();
+  });
+
+  it('mainImageUrl이 없으면 HERO 블록 사진을 사이트 주소와 합쳐 보여준다', () => {
+    renderCover(makeInvitation({ blocks: [heroBlock('/uploads/hero.jpg')] }));
+
+    expect(screen.getByRole('img', { name: '김민준 ♥ 이서연 청첩장 대표 사진' })).toHaveAttribute(
+      'src',
+      `${BASE_URL}/uploads/hero.jpg`,
+    );
   });
 
   it('사진이 없으면 종이색 면에 이름과 예식 날짜만 둔다', () => {
@@ -102,5 +68,32 @@ describe('InvitationCover', () => {
     expect(fallback.style.background).not.toContain('gradient');
     expect(container.querySelector('svg')).toBeNull();
     expect(container.textContent).not.toMatch(EMOJI);
+  });
+
+  it('사진 주소가 깨져 로드에 실패하면 사진 없음 대체 화면으로 바꾼다', () => {
+    renderCover(makeInvitation({ mainImageUrl: 'https://cdn.example/missing.jpg' }));
+
+    fireEvent.error(screen.getByRole('img', { name: '김민준 ♥ 이서연 청첩장 대표 사진' }));
+
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    const fallback = screen.getByTestId('invitation-cover-fallback');
+    expect(fallback.textContent).toContain('김민준');
+    expect(fallback.textContent).toContain('2027년 5월 15일');
+  });
+
+  it('화면에 붙기 전에 이미 로드에 실패한 사진도 대체 화면으로 바꾼다', () => {
+    // 서버 렌더링된 img가 하이드레이션 전에 실패하면 onError가 다시 오지 않는다
+    const complete = vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true);
+    const naturalWidth = vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(0);
+
+    try {
+      renderCover(makeInvitation({ mainImageUrl: 'https://cdn.example/missing.jpg' }));
+
+      expect(screen.queryByRole('img')).not.toBeInTheDocument();
+      expect(screen.getByTestId('invitation-cover-fallback')).toBeInTheDocument();
+    } finally {
+      complete.mockRestore();
+      naturalWidth.mockRestore();
+    }
   });
 });
