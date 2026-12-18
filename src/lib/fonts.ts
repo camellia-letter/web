@@ -8,7 +8,7 @@
  */
 
 import localFont from "next/font/local";
-import { Noto_Sans_KR, Noto_Serif_KR, Gowun_Batang, Nanum_Myeongjo } from "next/font/google";
+import { Noto_Serif_KR, Gowun_Batang, Nanum_Myeongjo } from "next/font/google";
 
 export const maruBuri = localFont({
   src: [
@@ -40,15 +40,6 @@ export const maruBuri = localFont({
   ],
   display: 'swap',
   variable: '--font-maru-buri',
-  preload: true,
-});
-
-// 기본 폰트 (Pretendard 대체) - Noto Sans KR
-export const notoSans = Noto_Sans_KR({
-  weight: ['400', '500', '600', '700'],
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-noto-sans',
   preload: true,
 });
 
@@ -91,7 +82,8 @@ export const pretendard = localFont({
   display: 'swap',
   variable: '--font-pretendard',
   fallback: ['Apple SD Gothic Neo', 'Malgun Gothic', 'sans-serif'],
-  preload: false,
+  // 서비스 화면 본문 폰트(src/styles/theme.ts fontTokens.body)이자 청첩장 기본 폰트
+  preload: true,
 });
 
 // 카페24 써라운드 (카페24 무료 폰트, 상업적 이용 가능) - 라이선스: src/app/fonts/Cafe24Ssurround-LICENSE.txt

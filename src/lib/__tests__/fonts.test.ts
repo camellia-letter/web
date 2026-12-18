@@ -17,7 +17,6 @@ vi.mock('next/font/google', () => {
     variable: '',
   });
   return {
-    Noto_Sans_KR: googleFont('Noto Sans KR'),
     Noto_Serif_KR: googleFont('Noto Serif KR'),
     Gowun_Batang: googleFont('Gowun Batang'),
     Nanum_Myeongjo: googleFont('Nanum Myeongjo'),
