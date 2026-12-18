@@ -81,7 +81,7 @@ const features = [
   {
     title: '갤러리',
     description:
-      '최대 15장 사진 업로드가 가능해요. 순서 변경 및 썸네일 편집 기능을 제공하고, 확대 방지 기능도 지원해요.',
+      '최대 15장 사진 업로드가 가능해요. 순서 변경 및 썸네일 편집 기능을 제공해요.',
     icon: <IconPhoto size={24} stroke={1.8} />,
     gradient: 'linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%)',
     iconGradient: { from: 'cyan', to: 'blue' },

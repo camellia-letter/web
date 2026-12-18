@@ -144,6 +144,7 @@ export const GalleryBlock = ({ data }: GalleryBlockProps) => {
           <Carousel
             initialSlide={selectedImageIndex}
             styles={{
+              viewport: { touchAction: 'pan-y pinch-zoom' },
               control: {
                 backgroundColor: withAlpha(colors.primary, 0.3),
                 border: 'none',
