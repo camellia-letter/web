@@ -21,9 +21,9 @@ import {
 } from "@mantine/core";
 import { IconPlus } from "@tabler/icons-react";
 import { getInvitations, exchangeSessionForJwt, getUserStatus } from "@/lib/api";
-import { DEFAULT_THEME } from "@camellia-letter/shared-types";
 import type { Invitation } from "@camellia-letter/shared-types";
 import { Header } from "@/components/layout/Header";
+import { InvitationCover } from "@/components/dashboard/InvitationCover";
 import { PendingApprovalScreen } from "@/components/auth/PendingApprovalScreen";
 import { RejectedScreen } from "@/components/auth/RejectedScreen";
 
@@ -71,8 +71,7 @@ const InvitationCard = ({ invitation, adminUrl, baseUrl, adminJwt }: InvitationC
       style={{ overflow: 'hidden', borderColor: 'var(--cl-color-line)' }}
     >
       <Stack gap={0}>
-        {/* 카드 머리띠는 그 청첩장의 테마 색 */}
-        <Box h={6} bg={invitation.theme?.colors?.primary ?? DEFAULT_THEME.colors.primary} />
+        <InvitationCover invitation={invitation} baseUrl={baseUrl} />
 
         <Stack gap={4} px="lg" pt="lg">
           <Title order={3} size="h4" fw={600} c="var(--cl-color-ink)">
