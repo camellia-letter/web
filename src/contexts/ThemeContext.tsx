@@ -18,6 +18,12 @@ export const ThemeContext = createContext<ThemeContextType | null>(null);
 // 폰트 패밀리 CSS 값 매핑 (next/font에서 최적화된 폰트 사용)
 const FONT_FAMILY_MAP: Record<FontFamily, string> = FONT_FAMILY_CSS;
 
+// 폰트는 항상 하나가 선택돼 있어야 한다. 값이 없거나 모르는 ID면 기본 폰트(Pretendard)로 그린다
+const getFontFamilyCSS = (fontFamily: unknown): string =>
+  typeof fontFamily === 'string' && Object.prototype.hasOwnProperty.call(FONT_FAMILY_MAP, fontFamily)
+    ? FONT_FAMILY_MAP[fontFamily as FontFamily]
+    : FONT_FAMILY_MAP[DEFAULT_THEME.fontFamily];
+
 // 모서리 둥글기 CSS 값 매핑
 const BORDER_RADIUS_MAP: Record<string, string> = {
   none: '0',
@@ -65,7 +71,7 @@ export const ThemeProvider = ({ theme, children }: ThemeProviderProps) => {
   const value: ThemeContextType = {
     theme: currentTheme,
     colors: currentTheme.colors,
-    fontFamily: FONT_FAMILY_MAP[currentTheme.fontFamily] || FONT_FAMILY_MAP.pretendard,
+    fontFamily: getFontFamilyCSS(currentTheme.fontFamily),
     borderRadius: BORDER_RADIUS_MAP[currentTheme.borderRadius || 'medium'],
     gradientCSS: getGradientCSS(currentTheme.gradient),
   };
@@ -80,7 +86,7 @@ export const useTheme = (): ThemeContextType => {
     return {
       theme: DEFAULT_THEME,
       colors: DEFAULT_THEME.colors,
-      fontFamily: FONT_FAMILY_CSS.pretendard,
+      fontFamily: getFontFamilyCSS(DEFAULT_THEME.fontFamily),
       borderRadius: BORDER_RADIUS_MAP.medium,
       gradientCSS: null,
     };
