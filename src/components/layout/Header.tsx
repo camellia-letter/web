@@ -17,12 +17,7 @@ export const Header = ({ variant, session }: HeaderProps) => {
       <AppShellHeader w="100%" h="4rem" px="md" withBorder={!isLanding}>
         <Flex w="100%" h="100%" align="center" justify="space-between">
           <Anchor component={Link} href={isLanding ? '/' : '/dashboard'} underline="never">
-            <Text
-              fw={800}
-              size="xl"
-              variant="gradient"
-              gradient={{ from: 'pink', to: 'grape', deg: 135 }}
-            >
+            <Text fw={700} size="lg" c="var(--cl-color-ink)">
               CamelliaLetter
             </Text>
           </Anchor>

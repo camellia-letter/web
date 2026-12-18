@@ -12,8 +12,8 @@ import { AppProvider } from "@/components/providers/AppProvider";
 import { maruBuri, notoSans, notoSerif, gowunBatang, nanumMyeongjo } from "@/lib/fonts";
 
 export const metadata: Metadata = {
-  title: '모바일 청첩장',
-  description: '특별한 날을 위한 모바일 청첩장',
+  title: 'CamelliaLetter',
+  description: '필요한 섹션만 골라 만드는 모바일 청첩장',
 };
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
