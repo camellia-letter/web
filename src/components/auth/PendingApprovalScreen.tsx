@@ -1,5 +1,6 @@
-import { Container, Paper, Stack, Title, Text, ThemeIcon } from "@mantine/core";
+import { Button, Container, Paper, Stack, Title, Text, ThemeIcon } from "@mantine/core";
 import { IconClock } from "@tabler/icons-react";
+import { signOut } from "@/auth";
 
 export const PendingApprovalScreen = () => {
   return (
@@ -19,14 +20,20 @@ export const PendingApprovalScreen = () => {
             </Text>
           </Stack>
 
-          <Stack gap="xs" align="center">
-            <Text size="sm" c="dimmed">
-              • 보통 1-2일 정도 소요됩니다
-            </Text>
-            <Text size="sm" c="dimmed">
-              • 승인되면 이메일로 알려드립니다
-            </Text>
-          </Stack>
+          <Text size="sm" c="dimmed" ta="center">
+            관리자가 확인하면 이 페이지에서 바로 시작할 수 있어요.
+          </Text>
+
+          <form
+            action={async () => {
+              'use server';
+              await signOut({ redirectTo: '/' });
+            }}
+          >
+            <Button type="submit" variant="subtle" color="gray">
+              로그아웃
+            </Button>
+          </form>
         </Stack>
       </Paper>
     </Container>

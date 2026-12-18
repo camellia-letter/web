@@ -39,7 +39,7 @@ const features = [
     iconGradient: { from: 'pink', to: 'grape' },
   },
   {
-    title: '12가지 테마',
+    title: '테마',
     description:
       '클래식부터 모던, 계절별 테마까지. 5가지 폰트와 커스텀 색상으로 나만의 스타일을 만드세요.',
     icon: <IconPalette size={24} stroke={1.8} />,
@@ -49,7 +49,7 @@ const features = [
   {
     title: '평생소장',
     description:
-      '예식 후에도 청첩장을 계속 보관할 수 있어요. 방명록 내용도 보존되며, 소중한 사람들의 추억은 제가 책임져요.',
+      '예식이 끝난 뒤에도 청첩장과 방명록이 그대로 남아요.',
     icon: <IconArchive size={24} stroke={1.8} />,
     gradient: 'linear-gradient(135deg, #fef3c7 0%, #fce7f3 100%)',
     iconGradient: { from: 'yellow', to: 'pink' },
@@ -73,7 +73,7 @@ const features = [
   {
     title: '계좌번호',
     description:
-      '양가 계좌를 깔끔하고 정중하게 보낼 수 있어요. 신랑, 신부측 그룹 분리 표시하고 각각 최대 3개 계좌를 표시할 수 있어요.',
+      '양가 계좌를 깔끔하고 정중하게 보낼 수 있어요. 신랑측과 신부측을 나눠 표시해요.',
     icon: <IconWallet size={24} stroke={1.8} />,
     gradient: 'linear-gradient(135deg, #faf5ff 0%, #f5f3ff 100%)',
     iconGradient: { from: 'violet', to: 'grape' },
@@ -81,7 +81,7 @@ const features = [
   {
     title: '갤러리',
     description:
-      '최대 15장 사진 업로드가 가능해요. 순서 변경 및 썸네일 편집 기능을 제공해요.',
+      '여러 장의 사진을 원하는 순서로 배치하고 설명을 달 수 있어요.',
     icon: <IconPhoto size={24} stroke={1.8} />,
     gradient: 'linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%)',
     iconGradient: { from: 'cyan', to: 'blue' },
@@ -239,7 +239,7 @@ const Home = async () => {
                   지금 바로 시작하세요
                 </Title>
                 <Text size="lg" ta="center" c="rgba(255,255,255,0.9)">
-                  회원가입 후 5분 안에 나만의 청첩장을 만들 수 있습니다
+                  회원가입하고 나만의 청첩장을 만들어 보세요
                 </Text>
               </Stack>
               <Button
