@@ -3,6 +3,7 @@ import Google from "next-auth/providers/google";
 import Kakao from "next-auth/providers/kakao";
 import Naver from "next-auth/providers/naver";
 import { logError } from "@/lib/api";
+import { internalApiHeaders } from "@/lib/internalApi";
 
 interface KakaoProfile {
   id: number;
@@ -22,6 +23,7 @@ const requiredEnvVars = {
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
   KAKAO_CLIENT_ID: process.env.KAKAO_CLIENT_ID,
   KAKAO_CLIENT_SECRET: process.env.KAKAO_CLIENT_SECRET,
+  INTERNAL_API_SECRET: process.env.INTERNAL_API_SECRET,
 };
 
 const missingVars = Object.entries(requiredEnvVars)
@@ -73,7 +75,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       try {
         const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/oauth-signin`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...internalApiHeaders() },
           body: JSON.stringify({
             provider: account?.provider,
             providerAccountId: account?.providerAccountId,
