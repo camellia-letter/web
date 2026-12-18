@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getInvitationByIdOrSlug } from "@/lib/api";
 import { formatDateKR, safeParseDate } from "@/lib/dateUtils";
+import { getInvitationImageUrl } from "@/lib/invitationImage";
 import { ThemedContent } from "@/components/ThemedContent";
 
 interface PageProps {
@@ -28,12 +29,8 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
     ? `${baseUrl}/invitation/${invitation.slug}`
     : `${baseUrl}/invitation/${invitation.id}`;
 
-  // 이미지 URL을 절대 URL로 변환
-  const absoluteImageUrl = invitation.mainImageUrl
-    ? invitation.mainImageUrl.startsWith('http')
-      ? invitation.mainImageUrl
-      : `${baseUrl}${invitation.mainImageUrl}`
-    : undefined;
+  // 대표 사진(mainImageUrl → 첫 HERO 블록 사진)을 절대 URL로
+  const absoluteImageUrl = getInvitationImageUrl(invitation, baseUrl) ?? undefined;
 
   return {
     title,
@@ -75,12 +72,8 @@ const InvitationPage = async ({ params }: PageProps) => {
     ? `${baseUrl}/invitation/${invitation.slug}`
     : `${baseUrl}/invitation/${invitation.id}`;
 
-  // 이미지 URL을 절대 URL로 변환
-  const absoluteImageUrl = invitation.mainImageUrl
-    ? invitation.mainImageUrl.startsWith('http')
-      ? invitation.mainImageUrl
-      : `${baseUrl}${invitation.mainImageUrl}`
-    : undefined;
+  // 대표 사진(mainImageUrl → 첫 HERO 블록 사진)을 절대 URL로
+  const absoluteImageUrl = getInvitationImageUrl(invitation, baseUrl) ?? undefined;
 
   const startDate = safeParseDate(invitation.weddingDate);
   const jsonLd = startDate
