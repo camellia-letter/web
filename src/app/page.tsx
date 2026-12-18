@@ -1,132 +1,64 @@
 import {
+  Anchor,
+  Box,
   Button,
-  Card,
   Container,
-  Flex,
-  Paper,
+  Group,
   SimpleGrid,
   Stack,
   Text,
-  ThemeIcon,
   Title,
 } from "@mantine/core";
 import {
-  IconArchive,
   IconCalendarEvent,
-  IconCamera,
-  IconGripVertical,
-  IconLink,
-  IconMapPin,
-  IconMessage,
+  IconHeartHandshake,
   IconMessageShare,
-  IconPalette,
   IconPhoto,
-  IconRoute,
-  IconWallet,
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-const features = [
+const blockGroups = [
   {
-    title: '순서 변경',
-    description:
-      '보여주고 싶은 내용을 원하는 순서대로 배치할 수 있어요. 드래그로 간편하게 이동하고 실시간 미리보기로 확인하세요.',
-    icon: <IconGripVertical size={24} stroke={1.8} />,
-    gradient: 'linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 100%)',
-    iconGradient: { from: 'pink', to: 'grape' },
+    title: '하객 안내',
+    icon: IconCalendarEvent,
+    items: [
+      { name: '예식일시', description: '달력과 남은 날짜를 함께 보여줘요.' },
+      { name: '예식장소', description: '네이버지도, 카카오맵 길찾기와 약도 이미지를 넣어요.' },
+      { name: '오시는 길', description: '지하철, 버스, 자가용처럼 이동수단별로 안내해요.' },
+    ],
   },
   {
-    title: '테마',
-    description:
-      '클래식부터 모던, 계절별 테마까지. 5가지 폰트와 커스텀 색상으로 나만의 스타일을 만드세요.',
-    icon: <IconPalette size={24} stroke={1.8} />,
-    gradient: 'linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%)',
-    iconGradient: { from: 'blue', to: 'indigo' },
+    title: '마음 전하기',
+    icon: IconHeartHandshake,
+    items: [
+      { name: '계좌번호', description: '신랑측과 신부측 계좌를 나눠 보여주고 복사 버튼을 달아요.' },
+      { name: '방명록', description: '하객이 남긴 메시지를 관리 페이지에서 확인해요.' },
+      { name: '참석 여부', description: '하객이 보낸 응답을 목록으로 모아 봐요.' },
+    ],
   },
   {
-    title: '평생소장',
-    description:
-      '예식이 끝난 뒤에도 청첩장과 방명록이 그대로 남아요.',
-    icon: <IconArchive size={24} stroke={1.8} />,
-    gradient: 'linear-gradient(135deg, #fef3c7 0%, #fce7f3 100%)',
-    iconGradient: { from: 'yellow', to: 'pink' },
+    title: '사진',
+    icon: IconPhoto,
+    items: [
+      { name: '갤러리', description: '올린 사진을 원하는 순서로 배치하고 설명을 달 수 있어요.' },
+      { name: '모청스냅', description: '청첩장을 받은 하객이 예식 사진을 올릴 수 있어요.' },
+    ],
   },
   {
-    title: '예식장소',
-    description:
-      '예식장까지 정확하게 안내해줘요. 네이버지도, 카카오맵 네비게이션을 지원하고 약도 이미지도 첨부할 수 있어요.',
-    icon: <IconMapPin size={24} stroke={1.8} />,
-    gradient: 'linear-gradient(135deg, #fef2f2 0%, #fdf2f8 100%)',
-    iconGradient: { from: 'red', to: 'pink' },
-  },
-  {
-    title: '오시는길',
-    description:
-      '이동수단별로 오시는 길을 안내할 수 있어요. 지하철, 버스 노선 정보를 상세하게 제공하세요.',
-    icon: <IconRoute size={24} stroke={1.8} />,
-    gradient: 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)',
-    iconGradient: { from: 'teal', to: 'green' },
-  },
-  {
-    title: '계좌번호',
-    description:
-      '양가 계좌를 깔끔하고 정중하게 보낼 수 있어요. 신랑측과 신부측을 나눠 표시해요.',
-    icon: <IconWallet size={24} stroke={1.8} />,
-    gradient: 'linear-gradient(135deg, #faf5ff 0%, #f5f3ff 100%)',
-    iconGradient: { from: 'violet', to: 'grape' },
-  },
-  {
-    title: '갤러리',
-    description:
-      '여러 장의 사진을 원하는 순서로 배치하고 설명을 달 수 있어요.',
-    icon: <IconPhoto size={24} stroke={1.8} />,
-    gradient: 'linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%)',
-    iconGradient: { from: 'cyan', to: 'blue' },
-  },
-  {
-    title: '모청스냅',
-    description:
-      '하객들이 찍은 사진을 청첩장으로 받을 수 있어요. 초대장을 받았다면 누구나 업로드 가능하고, 원본 화질로 저장돼요.',
-    icon: <IconCamera size={24} stroke={1.8} />,
-    gradient: 'linear-gradient(135deg, #f0fdf4 0%, #dbeafe 100%)',
-    iconGradient: { from: 'lime', to: 'cyan' },
-  },
-  {
-    title: '방명록',
-    description:
-      '초대장을 받은 모든 분들이 남길 수 있어요. 방명록 관리 페이지에서 소중한 메시지를 확인하세요.',
-    icon: <IconMessage size={24} stroke={1.8} />,
-    gradient: 'linear-gradient(135deg, #fefce8 0%, #fff7ed 100%)',
-    iconGradient: { from: 'yellow', to: 'orange' },
-  },
-  {
-    title: '예식일시',
-    description:
-      '캘린더 형태로 예식 날짜를 표시하고, 디데이 카운트도 함께 보여줘요. 특별한 날이 얼마나 남았는지 한눈에 확인하세요.',
-    icon: <IconCalendarEvent size={24} stroke={1.8} />,
-    gradient: 'linear-gradient(135deg, #fed7aa 0%, #fecaca 100%)',
-    iconGradient: { from: 'orange', to: 'red' },
-  },
-  {
-    title: '카카오톡 초대장 설정',
-    description:
-      '초대장 썸네일, 제목, 설명을 편집할 수 있어요. 버튼 표시 및 기능 설정으로 카카오톡 공유를 최적화하세요.',
-    icon: <IconMessageShare size={24} stroke={1.8} />,
-    gradient: 'linear-gradient(135deg, #fef9c3 0%, #fef3c7 100%)',
-    iconGradient: { from: 'yellow', to: 'yellow' },
-  },
-  {
-    title: 'URL 커스텀 설정',
-    description:
-      '원하는 URL로 청첩장 주소를 설정할 수 있어요. 기억하기 쉽고 의미있는 주소로 특별함을 더하세요.',
-    icon: <IconLink size={24} stroke={1.8} />,
-    gradient: 'linear-gradient(135deg, #e0e7ff 0%, #ddd6fe 100%)',
-    iconGradient: { from: 'indigo', to: 'violet' },
+    title: '공유',
+    icon: IconMessageShare,
+    items: [
+      { name: '카카오톡', description: '공유할 때 보이는 썸네일, 제목, 설명을 정해요.' },
+      { name: 'URL', description: '청첩장 주소를 원하는 이름으로 정해요.' },
+    ],
   },
 ];
+
+// 공개해도 되는 실제 청첩장이 정해지면 환경 변수로 지정한다. 없으면 샘플 링크를 보여주지 않는다
+const sampleInvitationId = process.env.SAMPLE_INVITATION_ID;
 
 const Home = async () => {
   const session = await auth();
@@ -135,127 +67,92 @@ const Home = async () => {
     <>
       <Header variant="landing" session={session} />
 
-      <Flex component="main" direction="column" pt="4rem">
-        <Flex
-          component="section"
-          align="center"
-          justify="center"
-          px="md"
-          py="6rem"
-          style={{
-            minHeight: 'calc(100vh - 4rem)',
-            background: 'linear-gradient(135deg, #fff1f2 0%, #f5f3ff 45%, #eff6ff 100%)',
-          }}
-        >
-          <Container size="xl">
-            <Stack gap="xl" align="center">
-              <Stack gap="lg" align="center" maw="47.5rem">
-                <Title order={1} ta="center" size="clamp(2.5rem, 7vw, 4rem)">
-                  세상에 하나뿐인,
-                  <br />
-                  <Text
-                    span
-                    inherit
-                    variant="gradient"
-                    gradient={{ from: 'pink', to: 'grape', deg: 135 }}
-                  >
-                    우리의 청첩장
-                  </Text>
-                </Title>
-                <Text size="lg" c="dimmed" ta="center" maw="40rem">
-                  원하는 섹션만 골라
-                  <br />
-                  당신만의 이야기를 만들어보세요.
-                  <br />
-                  여러분의 특별한 순간을
-                  <br />더 특별하게 만들어드립니다.
-                </Text>
-              </Stack>
-              <Button
-                component={Link}
-                href="/auth/signin"
-                radius="xl"
-                size="xl"
-                variant="gradient"
-                gradient={{ from: 'pink', to: 'grape', deg: 135 }}
+      <Box component="main" pt="4rem">
+        <Box component="section" bg="var(--cl-color-paper)">
+          <Container size="lg" py={{ base: '4rem', md: '7rem' }}>
+            <Stack gap="lg" maw="34rem" align="flex-start">
+              <Title
+                order={1}
+                size="clamp(2rem, 5vw, 3rem)"
+                fw={600}
+                lh={1.25}
+                c="var(--cl-color-ink)"
+                style={{ letterSpacing: '-0.02em', textWrap: 'balance' }}
               >
-                우리의 청첩장 만들기
-              </Button>
+                필요한 섹션만 골라 만드는 모바일 청첩장
+              </Title>
+              <Text size="lg" c="var(--cl-color-ink-muted)">
+                갤러리, 지도, 계좌, 방명록, 참석 여부를 블록으로 넣고 카카오톡 링크로 보내요.
+              </Text>
+              <Group gap="lg" mt="sm">
+                <Button component={Link} href="/auth/signin" size="lg">
+                  청첩장 만들기
+                </Button>
+                {sampleInvitationId && (
+                  <Anchor component={Link} href={`/invitation/${sampleInvitationId}`} fw={500}>
+                    샘플 청첩장 보기
+                  </Anchor>
+                )}
+              </Group>
             </Stack>
           </Container>
-        </Flex>
+        </Box>
 
-        <Container component="section" id="features" size="xl" py="6rem">
-          <Stack gap="3.5rem">
-            <Stack gap="sm" align="center">
-              <Title order={2} ta="center">
-                주요 기능
-              </Title>
-              <Text size="lg" c="dimmed" ta="center">
-                청첩장 제작에 필요한
-                <br />
-                모든 기능을 제공합니다
-              </Text>
-            </Stack>
-            <SimpleGrid cols={{ base: 1, md: 2, xl: 3 }} spacing="xl">
-              {features.map((feature) => (
-                <Card
-                  key={feature.title}
-                  radius="xl"
-                  padding="xl"
-                  style={{ background: feature.gradient }}
+        <Container component="section" id="features" size="lg" py={{ base: '4rem', md: '6rem' }}>
+          <Stack gap="2.5rem">
+            <Title order={2} size="1.75rem" fw={600} c="var(--cl-color-ink)">
+              청첩장에 넣을 수 있는 블록
+            </Title>
+            <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="2.5rem" verticalSpacing="2.5rem">
+              {blockGroups.map((group) => (
+                <Stack
+                  key={group.title}
+                  gap="md"
+                  pt="lg"
+                  style={{ borderTop: '1px solid var(--cl-color-line)' }}
                 >
-                  <Stack gap="md">
-                    <ThemeIcon
-                      size="3.25rem"
-                      radius="lg"
-                      variant="gradient"
-                      gradient={{ ...feature.iconGradient, deg: 135 }}
-                    >
-                      {feature.icon}
-                    </ThemeIcon>
-                    <Title order={3} size="h4">
-                      {feature.title}
+                  <Group gap="xs">
+                    <group.icon
+                      size={20}
+                      stroke={1.8}
+                      color="var(--mantine-color-camellia-6)"
+                      aria-hidden
+                    />
+                    <Title order={3} size="h4" fw={600} c="var(--cl-color-ink)">
+                      {group.title}
                     </Title>
-                    <Text c="dimmed">{feature.description}</Text>
+                  </Group>
+                  <Stack component="dl" gap="sm" m={0}>
+                    {group.items.map((item) => (
+                      <Box key={item.name}>
+                        <Text component="dt" fw={600} c="var(--cl-color-ink)">
+                          {item.name}
+                        </Text>
+                        <Text component="dd" m={0} c="var(--cl-color-ink-muted)">
+                          {item.description}
+                        </Text>
+                      </Box>
+                    ))}
                   </Stack>
-                </Card>
+                </Stack>
               ))}
             </SimpleGrid>
           </Stack>
         </Container>
 
-        <Paper
-          component="section"
-          radius={0}
-          py="6rem"
-          px="md"
-          style={{ background: 'linear-gradient(135deg, #ec4899 0%, #7c3aed 100%)' }}
-        >
-          <Container size="md">
-            <Stack gap="xl" align="center">
-              <Stack gap="md" align="center">
-                <Title order={2} ta="center" c="white">
-                  지금 바로 시작하세요
-                </Title>
-                <Text size="lg" ta="center" c="rgba(255,255,255,0.9)">
-                  회원가입하고 나만의 청첩장을 만들어 보세요
-                </Text>
-              </Stack>
-              <Button
-                component={Link}
-                href="/auth/signin"
-                size="xl"
-                radius="xl"
-                variant="filled"
-                color="dark"
-              >
-                우리의 청첩장 만들기
+        <Box component="section" bg="var(--cl-color-paper)">
+          <Container size="lg" py="4rem">
+            <Group justify="space-between" align="center" gap="lg">
+              <Text size="lg" fw={500} c="var(--cl-color-ink)">
+                Google이나 카카오 계정으로 바로 만들 수 있어요
+              </Text>
+              <Button component={Link} href="/auth/signin" size="lg">
+                청첩장 만들기
               </Button>
-            </Stack>
+            </Group>
           </Container>
-        </Paper>
-      </Flex>
+        </Box>
+      </Box>
 
       <Footer />
     </>
