@@ -9,7 +9,7 @@ interface HeaderBlockProps {
 }
 
 export const HeaderBlock = ({ data, groomName, brideName }: HeaderBlockProps) => {
-  const { colors } = useTheme();
+  const { colors, fontFamily } = useTheme();
   const { showTitle = true } = data;
 
   return (
@@ -27,7 +27,7 @@ export const HeaderBlock = ({ data, groomName, brideName }: HeaderBlockProps) =>
         <Title
           order={1}
           ta="center"
-          style={{ color: colors.text, fontFamily: 'var(--font-noto-serif), serif' }}
+          style={{ color: colors.text, fontFamily }}
         >
           {groomName} & {brideName}
         </Title>
