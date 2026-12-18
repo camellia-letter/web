@@ -32,7 +32,7 @@ export const SnapUploadBlock = ({ data }: SnapUploadBlockProps) => {
               ta="center"
               style={{ color: colors.text, fontFamily }}
             >
-              정말 많은 순간들이 모였어요 ✨
+              정말 많은 순간들이 모였어요
             </Text>
             <Text
               size="md"

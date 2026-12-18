@@ -86,7 +86,7 @@ export const ShareButtons = ({
         imageUrl?: string;
         link: { mobileWebUrl: string; webUrl: string };
       } = {
-        title: `${groomName} ❤ ${brideName} 결혼합니다`,
+        title: `${groomName} ♥ ${brideName} 결혼합니다`,
         description: `${formattedDateTime} | ${venue}`,
         link: {
           mobileWebUrl: invitationUrl,
