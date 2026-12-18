@@ -12,7 +12,9 @@ const COVER_RATIO = 3 / 2;
  * 상대 경로는 청첩장 페이지의 OG 이미지와 같은 방식으로 baseUrl을 붙인다.
  */
 export const getCoverImageUrl = (invitation: Invitation, baseUrl: string): string | null => {
-  const heroImageUrl = [...(invitation.blocks ?? [])]
+  // blocks는 DB의 JSON 열이라 배열이 아닐 수도 있다. 카드 하나 때문에 대시보드가 깨지지 않게 막는다
+  const blocks = Array.isArray(invitation.blocks) ? invitation.blocks : [];
+  const heroImageUrl = [...blocks]
     .sort((a, b) => a.order - b.order)
     .map((block) => (block.type === 'HERO' ? block.data?.imageUrl : undefined))
     .find((url) => Boolean(url));

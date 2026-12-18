@@ -70,6 +70,12 @@ describe('getCoverImageUrl', () => {
     expect(getCoverImageUrl(invitation, BASE_URL)).toBe(`${BASE_URL}/uploads/main.jpg`);
   });
 
+  it('blocks가 배열이 아니어도 깨지지 않는다', () => {
+    const invitation = makeInvitation({ blocks: {} as unknown as InvitationBlock[] });
+
+    expect(getCoverImageUrl(invitation, BASE_URL)).toBeNull();
+  });
+
   it('사진이 하나도 없으면 null', () => {
     expect(getCoverImageUrl(makeInvitation(), BASE_URL)).toBeNull();
   });
