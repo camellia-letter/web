@@ -22,7 +22,7 @@ export const InvitationSkeleton = () => {
       direction="column"
       style={{
         minHeight: '100vh',
-        background: 'linear-gradient(180deg, #fff1f2 0%, #ffffff 55%, #fff1f2 100%)',
+        backgroundColor: 'var(--mantine-color-gray-0)',
       }}
     >
       <Container size="sm" py={64}>
@@ -42,7 +42,7 @@ export const InvitationSkeleton = () => {
             </Stack>
           </Stack>
 
-          <Paper p="xl" radius="xl" bg="rgba(255,255,255,0.7)">
+          <Paper p="xl" radius="xl" bg="white">
             <Stack gap="sm" align="center">
               <MantineSkeleton height={24} width={96} radius="xl" />
               <MantineSkeleton height={36} width={260} radius="xl" />
