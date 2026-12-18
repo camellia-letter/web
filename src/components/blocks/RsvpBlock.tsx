@@ -6,6 +6,7 @@ import {
   Container,
   NativeSelect,
   Paper,
+  Radio,
   SimpleGrid,
   Stack,
   Text,
@@ -19,6 +20,12 @@ import type { CreateRsvpDto } from "@camellia-letter/shared-types";
 import { CreateRsvpDtoSchema } from "@camellia-letter/shared-types";
 import { useTheme } from "@/contexts/ThemeContext";
 import { withAlpha } from "@/lib/themeUtils";
+
+const ATTENDANCE_OPTIONS: { value: AttendanceStatus; label: string }[] = [
+  { value: 'attending', label: '참석' },
+  { value: 'not_attending', label: '불참' },
+  { value: 'undecided', label: '미정' },
+];
 
 interface RsvpBlockProps {
   invitationId: string;
@@ -136,12 +143,11 @@ export const RsvpBlock = ({ invitationId, data }: RsvpBlockProps) => {
       >
         <Container size="sm">
           <Stack gap="md" align="center">
-            <Text fz={48}>💌</Text>
             <Title order={2} size="h3" ta="center" style={{ color: colors.text }}>
-              감사합니다!
+              {title}
             </Title>
             <Text ta="center" style={{ color: colors.text, opacity: 0.8 }}>
-              참석 여부가 전달되었습니다.
+              참석 여부를 전했어요. 감사합니다.
             </Text>
           </Stack>
         </Container>
@@ -216,59 +222,49 @@ export const RsvpBlock = ({ invitationId, data }: RsvpBlockProps) => {
                   styles={inputStyles}
                 />
 
-                <Stack gap="xs">
-                  <Text size="sm" fw={500} style={{ color: colors.text }}>
-                    참석 여부 *
-                  </Text>
+                <Radio.Group
+                  label="참석 여부"
+                  withAsterisk
+                  value={formData.attendance}
+                  onChange={(value) =>
+                    setFormData((prev) => ({ ...prev, attendance: value as AttendanceStatus }))
+                  }
+                  styles={{ label: { color: colors.text, marginBottom: 8 } }}
+                >
                   <SimpleGrid cols={3} spacing="sm">
-                    {[
-                      { value: 'attending', label: '참석', emoji: '😊' },
-                      { value: 'not_attending', label: '불참', emoji: '😢' },
-                      { value: 'undecided', label: '미정', emoji: '🤔' },
-                    ].map((option) => {
+                    {ATTENDANCE_OPTIONS.map((option) => {
                       const selected = formData.attendance === option.value;
 
                       return (
-                        <Paper
+                        <Radio.Card
                           key={option.value}
+                          value={option.value}
+                          // 라디오 그룹은 선택된 항목 하나만 Tab으로 들어가고, 나머지는 화살표 키로 이동한다
+                          tabIndex={selected ? 0 : -1}
                           p="md"
-                          role="button"
-                          tabIndex={0}
-                          onClick={() =>
-                            setFormData((prev) => ({
-                              ...prev,
-                              attendance: option.value as AttendanceStatus,
-                            }))
-                          }
-                          onKeyDown={(event) => {
-                            if (event.key === 'Enter' || event.key === ' ') {
-                              event.preventDefault();
-                              setFormData((prev) => ({
-                                ...prev,
-                                attendance: option.value as AttendanceStatus,
-                              }));
-                            }
-                          }}
+                          radius={borderRadius}
                           style={{
-                            cursor: 'pointer',
                             border: `1px solid ${selected ? colors.primary : colors.secondary}`,
                             backgroundColor: selected
                               ? withAlpha(colors.primary, 0.1)
                               : 'transparent',
-                            borderRadius,
                           }}
                         >
-                          <Stack gap={4} align="center">
-                            <Text fz={24}>{option.emoji}</Text>
-                            <Text size="sm" style={{ color: colors.text }}>
-                              {option.label}
-                            </Text>
-                          </Stack>
-                        </Paper>
+                          <Text
+                            component="span"
+                            display="block"
+                            size="sm"
+                            ta="center"
+                            fw={selected ? 600 : 400}
+                            style={{ color: colors.text }}
+                          >
+                            {option.label}
+                          </Text>
+                        </Radio.Card>
                       );
                     })}
                   </SimpleGrid>
-                </Stack>
+                </Radio.Group>
 
                 {showGuestCount && formData.attendance === 'attending' && (
                   <NativeSelect

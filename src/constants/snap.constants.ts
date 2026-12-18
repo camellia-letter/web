@@ -16,7 +16,7 @@ export const SNAP_MESSAGES = {
   UPLOADING: '사진을 업로드하고 있어요.\n잠시만 기다려 주세요.',
   COMPLETE: '소중한 순간을 보내주셔서 감사합니다.',
   CLOSED:
-    '정말 많은 순간들이 모였어요 ✨\n스냅 업로드가 마감되었어요.\n함께해주셔서 감사합니다.',
+    '정말 많은 순간들이 모였어요\n스냅 업로드가 마감되었어요.\n함께해주셔서 감사합니다.',
   ERROR_FILE_SIZE: '5MB 이하의 이미지만 업로드할 수 있어요.',
   ERROR_FILE_COUNT: '한 번에 최대 10장까지 업로드할 수 있어요.',
   ERROR_UPLOAD_CLOSED:
