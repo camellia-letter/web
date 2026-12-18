@@ -3,6 +3,9 @@ import Link from "next/link";
 import { signOut } from "@/auth";
 import type { Session } from "next-auth";
 
+// 헤더는 화면 위에 고정되므로, 헤더를 쓰는 페이지는 본문 위에 이 높이만큼 여백을 둔다
+export const HEADER_HEIGHT = '4rem';
+
 interface HeaderProps {
   variant: 'landing' | 'dashboard';
   session: Session | null;
@@ -14,7 +17,7 @@ export const Header = ({ variant, session }: HeaderProps) => {
 
   return (
     <AppShell mode="static">
-      <AppShellHeader w="100%" h="4rem" px="md" withBorder={!isLanding}>
+      <AppShellHeader w="100%" h={HEADER_HEIGHT} px="md" withBorder={!isLanding}>
         <Flex w="100%" h="100%" align="center" justify="space-between">
           <Anchor component={Link} href={isLanding ? '/' : '/dashboard'} underline="never">
             <Text fw={700} size="lg" c="var(--cl-color-ink)">
