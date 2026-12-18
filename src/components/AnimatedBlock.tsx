@@ -1,24 +1,30 @@
 'use client';
 
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "@mantine/hooks";
 
 interface AnimatedBlockProps {
   children: React.ReactNode;
   animation?: 'fade-up' | 'fade-in' | 'slide-left' | 'slide-right';
-  delay?: number;
   className?: string;
 }
 
 export const AnimatedBlock = ({
   children,
   animation = 'fade-up',
-  delay = 0,
   className = '',
 }: AnimatedBlockProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
+    // IntersectionObserver를 지원하지 않는 환경에서는 숨긴 채로 남지 않도록 바로 보여준다
+    if (typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -40,22 +46,27 @@ export const AnimatedBlock = ({
   }, []);
 
   const getAnimationStyle = (): React.CSSProperties => {
+    // 감소 모션 설정에서는 전환 없이 결과를 바로 보여준다
+    if (reduceMotion) {
+      return {};
+    }
+
     const baseStyle: React.CSSProperties = {
       transitionProperty: 'opacity, transform',
-      transitionDuration: '700ms',
+      transitionDuration: '400ms',
       transitionTimingFunction: 'ease-out',
     };
 
     if (!isVisible) {
       switch (animation) {
         case 'fade-up':
-          return { ...baseStyle, opacity: 0, transform: 'translateY(2rem)' };
+          return { ...baseStyle, opacity: 0, transform: 'translateY(0.75rem)' };
         case 'fade-in':
           return { ...baseStyle, opacity: 0 };
         case 'slide-left':
-          return { ...baseStyle, opacity: 0, transform: 'translateX(-2rem)' };
+          return { ...baseStyle, opacity: 0, transform: 'translateX(-0.75rem)' };
         case 'slide-right':
-          return { ...baseStyle, opacity: 0, transform: 'translateX(2rem)' };
+          return { ...baseStyle, opacity: 0, transform: 'translateX(0.75rem)' };
         default:
           return { ...baseStyle, opacity: 0 };
       }
@@ -65,11 +76,7 @@ export const AnimatedBlock = ({
   };
 
   return (
-    <div
-      ref={ref}
-      className={className}
-      style={{ ...getAnimationStyle(), transitionDelay: `${delay}ms` }}
-    >
+    <div ref={ref} className={className} style={getAnimationStyle()} data-animated-block="">
       {children}
     </div>
   );

@@ -35,8 +35,24 @@ img {
   max-width: 100%;
 }
 
+/* 감소 모션: 스크롤 등장 애니메이션 없이 바로 표시 (하이드레이션 전에도 적용) */
+@media (prefers-reduced-motion: reduce) {
+  [data-animated-block] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* 프린트 스타일 */
 @media print {
+  /* 화면에 들어오기 전이라 숨겨진 블록도 모두 인쇄 */
+  [data-animated-block] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
   /* 기본 설정 */
   body {
     -webkit-print-color-adjust: exact !important;
