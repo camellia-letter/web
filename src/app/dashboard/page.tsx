@@ -24,29 +24,9 @@ import { getInvitations, exchangeSessionForJwt, getUserStatus } from "@/lib/api"
 import type { Invitation } from "@camellia-letter/shared-types";
 import { Header, HEADER_HEIGHT } from "@/components/layout/Header";
 import { InvitationCover } from "@/components/dashboard/InvitationCover";
+import { formatDateKR, formatDday } from "@/lib/dateUtils";
 import { PendingApprovalScreen } from "@/components/auth/PendingApprovalScreen";
 import { RejectedScreen } from "@/components/auth/RejectedScreen";
-
-const formatDate = (dateString: string) => {
-  const date = new Date(dateString);
-  return date.toLocaleDateString('ko-KR', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
-};
-
-const getDday = (dateString: string) => {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const weddingDate = new Date(dateString);
-  weddingDate.setHours(0, 0, 0, 0);
-  const diff = Math.ceil((weddingDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-
-  if (diff === 0) return 'D-Day';
-  if (diff > 0) return `D-${diff}`;
-  return `D+${Math.abs(diff)}`;
-};
 
 interface InvitationCardProps {
   invitation: Invitation;
@@ -78,7 +58,8 @@ const InvitationCard = ({ invitation, adminUrl, baseUrl, adminJwt }: InvitationC
             {invitation.groomName} & {invitation.brideName}
           </Title>
           <Text c="dimmed" size="sm">
-            {formatDate(invitation.weddingDate)} · {getDday(invitation.weddingDate)}
+            {formatDateKR(invitation.weddingDate, { year: 'numeric', month: 'long', day: 'numeric' })} ·{' '}
+            {formatDday(invitation.weddingDate)}
           </Text>
         </Stack>
 

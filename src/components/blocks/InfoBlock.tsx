@@ -5,7 +5,7 @@ import { Calendar } from "@mantine/dates";
 import "dayjs/locale/ko";
 import { useTheme } from "@/contexts/ThemeContext";
 import { withAlpha } from "@/lib/themeUtils";
-import { safeParseDate, formatDateKR, formatTimeKR } from "@/lib/dateUtils";
+import { formatDateKR, formatDday, formatTimeKR, safeParseDate, toKSTDateString } from "@/lib/dateUtils";
 
 interface InfoBlockProps {
   groomName: string;
@@ -31,23 +31,8 @@ export const InfoBlock = ({ weddingDate }: InfoBlockProps) => {
     hour12: true,
   });
 
-  let ddayText = '';
-  if (date) {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const wedding = new Date(date);
-    wedding.setHours(0, 0, 0, 0);
-    const diffTime = wedding.getTime() - today.getTime();
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-    if (diffDays > 0) {
-      ddayText = `D-${diffDays}`;
-    } else if (diffDays === 0) {
-      ddayText = 'D-Day';
-    } else {
-      ddayText = `D+${Math.abs(diffDays)}`;
-    }
-  }
+  const ddayText = formatDday(weddingDate);
+  const weddingDay = date ? toKSTDateString(date) : null;
 
   return (
     <Paper py={48} radius={0} style={{ backgroundColor: withAlpha(colors.background, 0.5) }}>
@@ -82,7 +67,7 @@ export const InfoBlock = ({ weddingDate }: InfoBlockProps) => {
             </Paper>
           )}
 
-          {date && (
+          {weddingDay && (
             <Paper
               p="md"
               shadow="sm"
@@ -92,18 +77,14 @@ export const InfoBlock = ({ weddingDate }: InfoBlockProps) => {
               }}
             >
               <Calendar
-                date={date}
+                date={weddingDay}
                 static
                 locale="ko"
                 firstDayOfWeek={0}
                 getDayProps={(dateString: string) => {
-                  const calendarDate = new Date(dateString);
-                  const isWeddingDay =
-                    calendarDate.getDate() === date.getDate() &&
-                    calendarDate.getMonth() === date.getMonth() &&
-                    calendarDate.getFullYear() === date.getFullYear();
-
-                  const dayOfWeek = calendarDate.getDay();
+                  // dateString은 YYYY-MM-DD라 UTC 자정으로 해석된다. 요일도 UTC로 읽어야 밀리지 않는다
+                  const isWeddingDay = dateString === weddingDay;
+                  const dayOfWeek = new Date(dateString).getUTCDay();
                   const isSunday = dayOfWeek === 0;
                   const isSaturday = dayOfWeek === 6;
 
@@ -135,13 +116,13 @@ export const InfoBlock = ({ weddingDate }: InfoBlockProps) => {
                 }}
                 renderDay={(dateString: string) => {
                   const calendarDate = new Date(dateString);
-                  const dayOfWeek = calendarDate.getDay();
+                  const dayOfWeek = calendarDate.getUTCDay();
 
                   let color = colors.text;
                   if (dayOfWeek === 0) color = '#DC2626'; // 일요일 빨간색
                   if (dayOfWeek === 6) color = '#2563EB'; // 토요일 파란색
 
-                  return <span style={{ color }}>{calendarDate.getDate()}</span>;
+                  return <span style={{ color }}>{calendarDate.getUTCDate()}</span>;
                 }}
               />
             </Paper>
