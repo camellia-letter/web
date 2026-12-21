@@ -1,5 +1,6 @@
-import { Container, Paper, Stack, Title, Text, ThemeIcon, Anchor } from "@mantine/core";
+import { Button, Container, Paper, Stack, Title, Text, ThemeIcon } from "@mantine/core";
 import { IconX } from "@tabler/icons-react";
+import { signOut } from "@/auth";
 
 interface RejectedScreenProps {
   reason?: string;
@@ -25,13 +26,16 @@ export const RejectedScreen = ({ reason }: RejectedScreenProps) => {
             )}
           </Stack>
 
-          <Text size="sm" c="dimmed" ta="center">
-            문의사항이 있으시면{' '}
-            <Anchor href="mailto:contact@example.com">
-              contact@example.com
-            </Anchor>
-            으로 연락 주세요
-          </Text>
+          <form
+            action={async () => {
+              'use server';
+              await signOut({ redirectTo: '/' });
+            }}
+          >
+            <Button type="submit" variant="subtle" color="gray">
+              로그아웃
+            </Button>
+          </form>
         </Stack>
       </Paper>
     </Container>

@@ -13,12 +13,12 @@ export const generateMetadata = async ({ params }: PageProps): Promise<Metadata>
 
   if (!invitation) {
     return {
-      title: 'RSVP 목록 - Camellia Letter',
+      title: 'RSVP 목록 - CamelliaLetter',
     };
   }
 
   return {
-    title: `${invitation.groomName} & ${invitation.brideName} RSVP 목록 - Camellia Letter`,
+    title: `${invitation.groomName} & ${invitation.brideName} RSVP 목록 - CamelliaLetter`,
     description: `${invitation.groomName}님과 ${invitation.brideName}님의 결혼식 참석 확인 목록`,
   };
 };

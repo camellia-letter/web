@@ -95,6 +95,7 @@ interface BlockRendererProps {
 }
 
 // 메모이제이션된 AnimatedBlock 래퍼
+// 첫 블록과 히어로는 처음 보이는 화면이므로 애니메이션 없이 바로 보여준다
 const MemoizedAnimatedBlock = memo(
   ({
     block,
@@ -105,8 +106,12 @@ const MemoizedAnimatedBlock = memo(
     index: number;
     children: React.ReactNode;
   }) => {
+    if (index === 0 || block.type === 'HERO') {
+      return <>{children}</>;
+    }
+
     return (
-      <AnimatedBlock key={block.id} animation="fade-up" delay={index * 100}>
+      <AnimatedBlock key={block.id} animation="fade-up">
         {children}
       </AnimatedBlock>
     );

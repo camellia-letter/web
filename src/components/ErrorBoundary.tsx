@@ -44,20 +44,19 @@ export class ErrorBoundary extends Component<Props, State> {
             minHeight: '100vh',
             alignItems: 'center',
             justifyContent: 'center',
-            backgroundColor: '#f8fafc',
+            backgroundColor: 'var(--mantine-color-gray-0)',
           }}
         >
           <Container size="xs" w="100%">
             <Paper radius="xl" p="xl" shadow="sm" withBorder>
               <Stack gap="md" align="center">
-                <Text fz={56}>😢</Text>
                 <Title order={2} ta="center">
                   문제가 발생했습니다
                 </Title>
                 <Text c="dimmed" ta="center">
-                  페이지를 불러오는 중 오류가 발생했습니다.
+                  페이지를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.
                 </Text>
-                <Button color="pink" radius="md" onClick={() => window.location.reload()}>
+                <Button color="dark" radius="md" onClick={() => window.location.reload()}>
                   새로고침
                 </Button>
               </Stack>
@@ -79,20 +78,19 @@ export const ErrorFallback = ({ message }: { message?: string }) => {
         minHeight: '100vh',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(180deg, #fff1f2 0%, #ffffff 55%, #fff1f2 100%)',
+        backgroundColor: 'var(--mantine-color-gray-0)',
       }}
     >
       <Container size="xs" w="100%">
         <Paper radius="xl" p="xl" shadow="sm" withBorder>
           <Stack gap="md" align="center">
-            <Text fz={56}>💌</Text>
             <Title order={2} ta="center">
               {message || '청첩장을 불러올 수 없습니다'}
             </Title>
             <Text c="dimmed" ta="center">
               잠시 후 다시 시도해주세요.
             </Text>
-            <Button color="pink" radius="md" onClick={() => window.location.reload()}>
+            <Button color="dark" radius="md" onClick={() => window.location.reload()}>
               새로고침
             </Button>
           </Stack>

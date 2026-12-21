@@ -1,19 +1,9 @@
 'use client';
 
 import { ReactNode } from "react";
-import { createTheme, MantineProvider } from "@mantine/core";
+import { MantineProvider } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
-import { colors } from "@/styles/theme";
-
-const theme = createTheme({
-  colors,
-  primaryColor: 'pink',
-  defaultRadius: 'md',
-  fontFamily: 'var(--font-maru-buri)',
-  headings: {
-    fontFamily: 'var(--font-maru-buri)',
-  },
-});
+import { cssVariablesResolver, theme } from "@/styles/theme";
 
 interface AppProviderProps {
   children: ReactNode;
@@ -21,7 +11,7 @@ interface AppProviderProps {
 
 export const AppProvider = ({ children }: AppProviderProps) => {
   return (
-    <MantineProvider theme={theme}>
+    <MantineProvider theme={theme} cssVariablesResolver={cssVariablesResolver}>
       <Notifications position="top-center" />
       {children}
     </MantineProvider>

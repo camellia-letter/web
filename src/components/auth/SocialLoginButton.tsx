@@ -34,7 +34,7 @@ const GOOGLE_MARK = (
   </svg>
 );
 
-const KAKAO_MARK = (
+export const KAKAO_MARK = (
   <svg width={18} height={18} viewBox="0 0 18 18" aria-hidden="true" focusable="false">
     <path
       fill="#000000"
@@ -98,7 +98,6 @@ export const SocialLoginButton = ({ provider }: SocialLoginButtonProps) => {
           margin: '0 auto',
         } as CSSProperties,
         label: {
-          fontFamily: 'var(--font-noto-sans)',
           fontSize: 15,
           fontWeight: 600,
         },

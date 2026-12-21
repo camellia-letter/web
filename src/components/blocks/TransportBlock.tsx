@@ -1,6 +1,15 @@
 'use client';
 
 import { Container, Paper, Stack, Text, Title, Flex } from "@mantine/core";
+import {
+  IconBus,
+  IconBusStop,
+  IconCar,
+  IconMapPin,
+  IconParking,
+  IconTrain,
+  type Icon,
+} from "@tabler/icons-react";
 import type { TransportBlockData, TransportType } from "@camellia-letter/shared-types";
 import { useTheme } from "@/contexts/ThemeContext";
 import { withAlpha } from "@/lib/themeUtils";
@@ -9,13 +18,16 @@ interface TransportBlockProps {
   data: TransportBlockData;
 }
 
-const transportIcons: Record<TransportType, string> = {
-  subway: '🚇',
-  bus: '🚌',
-  car: '🚗',
-  shuttle: '🚐',
-  other: '📍',
+const transportIcons: Record<TransportType, Icon> = {
+  subway: IconTrain,
+  bus: IconBus,
+  car: IconCar,
+  shuttle: IconBusStop,
+  other: IconMapPin,
 };
+
+const ICON_SIZE = 20;
+const ICON_STROKE = 1.8;
 
 export const TransportBlock = ({ data }: TransportBlockProps) => {
   const { colors, fontFamily, borderRadius } = useTheme();
@@ -53,7 +65,7 @@ export const TransportBlock = ({ data }: TransportBlockProps) => {
         {hasItems && (
           <Stack gap="md">
             {items.map((item, index) => {
-              const icon = transportIcons[item.type] || transportIcons.other;
+              const TransportIcon = transportIcons[item.type] || transportIcons.other;
               const itemColors = getTransportColor(item.type);
 
               return (
@@ -67,7 +79,13 @@ export const TransportBlock = ({ data }: TransportBlockProps) => {
                   }}
                 >
                   <Flex gap="md" align="flex-start">
-                    <Text size="xl">{icon}</Text>
+                    <TransportIcon
+                      size={ICON_SIZE}
+                      stroke={ICON_STROKE}
+                      color={colors.primary}
+                      aria-hidden
+                      style={{ flexShrink: 0, marginTop: 2 }}
+                    />
                     <Stack gap={4} style={{ flex: 1, minWidth: 0 }}>
                       <Text fw={600} style={{ color: colors.text }}>
                         {item.title}
@@ -98,7 +116,13 @@ export const TransportBlock = ({ data }: TransportBlockProps) => {
             }}
           >
             <Flex gap="md" align="flex-start">
-              <Text size="xl">🅿️</Text>
+              <IconParking
+                size={ICON_SIZE}
+                stroke={ICON_STROKE}
+                color={colors.primary}
+                aria-hidden
+                style={{ flexShrink: 0, marginTop: 2 }}
+              />
               <Stack gap={4} style={{ flex: 1, minWidth: 0 }}>
                 <Text fw={600} style={{ color: colors.text }}>
                   주차 안내

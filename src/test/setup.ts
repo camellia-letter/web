@@ -49,11 +49,6 @@ vi.mock('@/lib/fonts', () => ({
     className: 'font-maru-buri',
     variable: '--font-maru-buri',
   },
-  notoSans: {
-    style: { fontFamily: 'Noto Sans KR, sans-serif' },
-    className: 'font-noto-sans',
-    variable: '--font-noto-sans',
-  },
   notoSerif: {
     style: { fontFamily: 'Noto Serif KR, serif' },
     className: 'font-noto-serif',
@@ -69,11 +64,21 @@ vi.mock('@/lib/fonts', () => ({
     className: 'font-nanum-myeongjo',
     variable: '--font-nanum-myeongjo',
   },
+  pretendard: {
+    style: { fontFamily: 'Pretendard, sans-serif' },
+    className: 'font-pretendard',
+    variable: '--font-pretendard',
+  },
+  cafe24Ssurround: {
+    style: { fontFamily: 'Cafe24 Ssurround, sans-serif' },
+    className: 'font-cafe24-ssurround',
+    variable: '--font-cafe24-ssurround',
+  },
   FONT_FAMILY_CSS: {
-    pretendard: 'MaruBuri, sans-serif',
+    pretendard: 'Pretendard, sans-serif',
     'noto-serif': 'Noto Serif KR, serif',
     'gowun-batang': 'Gowun Batang, serif',
     'nanum-myeongjo': 'Nanum Myeongjo, serif',
-    'cafe24-surround': 'MaruBuri, sans-serif',
+    'cafe24-surround': 'Cafe24 Ssurround, sans-serif',
   },
 }));

@@ -1,8 +1,9 @@
 'use client';
 
 import { Button, Stack } from "@mantine/core";
-import { IconBrandApple, IconBrandGoogle, IconMessageCircle } from "@tabler/icons-react";
-import { safeParseDate } from "@/lib/dateUtils";
+import { IconBrandApple, IconBrandGoogle, IconCalendar } from "@tabler/icons-react";
+import { getKSTParts, safeParseDate } from "@/lib/dateUtils";
+import { useTheme } from "@/contexts/ThemeContext";
 
 interface CalendarButtonsProps {
   groomName: string;
@@ -19,6 +20,7 @@ export const CalendarButtons = ({
   venue,
   venueAddress,
 }: CalendarButtonsProps) => {
+  const { borderRadius } = useTheme();
   const title = `${groomName} ♥ ${brideName} 결혼식`;
   const location = `${venue}, ${venueAddress}`;
   const description = `${groomName}님과 ${brideName}님의 결혼식에 초대합니다.`;
@@ -54,12 +56,9 @@ export const CalendarButtons = ({
 
   const handleNaverCalendar = () => {
     const formatForNaver = (date: Date) => {
-      const year = date.getFullYear();
-      const month = String(date.getMonth() + 1).padStart(2, '0');
-      const day = String(date.getDate()).padStart(2, '0');
-      const hours = String(date.getHours()).padStart(2, '0');
-      const minutes = String(date.getMinutes()).padStart(2, '0');
-      return `${year}${month}${day}T${hours}${minutes}00`;
+      const { year, month, day, hours, minutes } = getKSTParts(date);
+      const pad = (value: number) => String(value).padStart(2, '0');
+      return `${year}${pad(month)}${pad(day)}T${pad(hours)}${pad(minutes)}00`;
     };
 
     const url = new URL('https://calendar.naver.com/calendar/pop/schedule');
@@ -105,7 +104,7 @@ export const CalendarButtons = ({
       <Button
         onClick={handleGoogleCalendar}
         variant="default"
-        radius="xl"
+        radius={borderRadius}
         size="md"
         fullWidth
         leftSection={<IconBrandGoogle size={20} stroke={1.8} />}
@@ -115,10 +114,10 @@ export const CalendarButtons = ({
 
       <Button
         onClick={handleNaverCalendar}
-        radius="xl"
+        radius={borderRadius}
         size="md"
         fullWidth
-        leftSection={<IconMessageCircle size={20} stroke={1.8} />}
+        leftSection={<IconCalendar size={20} stroke={1.8} />}
         styles={{
           root: {
             backgroundColor: '#03C75A',
@@ -131,7 +130,7 @@ export const CalendarButtons = ({
 
       <Button
         onClick={handleDownloadICS}
-        radius="xl"
+        radius={borderRadius}
         size="md"
         fullWidth
         color="dark"

@@ -3,6 +3,8 @@ import Google from "next-auth/providers/google";
 import Kakao from "next-auth/providers/kakao";
 import Naver from "next-auth/providers/naver";
 import { logError } from "@/lib/api";
+import { internalApiHeaders } from "@/lib/internalApi";
+import { isOAuthEmailVerified } from "@/lib/oauthEmail";
 
 interface KakaoProfile {
   id: number;
@@ -22,6 +24,7 @@ const requiredEnvVars = {
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
   KAKAO_CLIENT_ID: process.env.KAKAO_CLIENT_ID,
   KAKAO_CLIENT_SECRET: process.env.KAKAO_CLIENT_SECRET,
+  INTERNAL_API_SECRET: process.env.INTERNAL_API_SECRET,
 };
 
 const missingVars = Object.entries(requiredEnvVars)
@@ -68,16 +71,18 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     ...(naverProvider ? [naverProvider] : []),
   ],
   callbacks: {
-    async signIn({ user, account }) {
+    async signIn({ user, account, profile }) {
       // API에 사용자 정보 전송하여 DB 저장
       try {
         const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/oauth-signin`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...internalApiHeaders() },
           body: JSON.stringify({
             provider: account?.provider,
             providerAccountId: account?.providerAccountId,
             email: user.email,
+            // api는 이 값이 true일 때만 같은 이메일의 기존 계정에 연결한다
+            emailVerified: isOAuthEmailVerified(account?.provider, profile),
             name: user.name,
             image: user.image,
           }),
