@@ -1,10 +1,11 @@
-import { Button } from "@mantine/core";
+import { Button, Loader } from "@mantine/core";
 import type { CSSProperties, ReactNode } from "react";
 
-type SocialProvider = 'google' | 'kakao';
+export type SocialProvider = 'google' | 'kakao';
 
 type SocialBrand = {
   label: string;
+  pendingLabel: string;
   mark: ReactNode;
   background: string;
   hover: string;
@@ -46,6 +47,7 @@ export const KAKAO_MARK = (
 const SOCIAL_BRANDS: Record<SocialProvider, SocialBrand> = {
   google: {
     label: 'Google 계정으로 로그인',
+    pendingLabel: 'Google로 이동하는 중',
     mark: GOOGLE_MARK,
     background: '#ffffff',
     hover: '#f7f8f8',
@@ -54,6 +56,7 @@ const SOCIAL_BRANDS: Record<SocialProvider, SocialBrand> = {
   },
   kakao: {
     label: '카카오 로그인',
+    pendingLabel: '카카오로 이동하는 중',
     mark: KAKAO_MARK,
     background: '#fee500',
     hover: '#f2da00',
@@ -72,20 +75,30 @@ const MARK_BOX: CSSProperties = {
 
 type SocialLoginButtonProps = {
   provider: SocialProvider;
+  /** 이 버튼으로 로그인하러 가는 중 */
+  pending?: boolean;
+  /** 다른 버튼으로 로그인하러 가는 중 */
+  disabled?: boolean;
 };
 
-export const SocialLoginButton = ({ provider }: SocialLoginButtonProps) => {
+export const SocialLoginButton = ({ provider, pending = false, disabled = false }: SocialLoginButtonProps) => {
   const brand = SOCIAL_BRANDS[provider];
 
   return (
     <Button
       type="submit"
+      disabled={disabled}
+      aria-busy={pending}
       fullWidth
       justify="space-between"
       h={48}
       px={16}
       radius={6}
-      leftSection={<span style={MARK_BOX}>{brand.mark}</span>}
+      leftSection={
+        <span style={MARK_BOX}>
+          {pending ? <Loader size={18} color={brand.color} aria-hidden /> : brand.mark}
+        </span>
+      }
       rightSection={<span style={MARK_BOX} />}
       styles={{
         root: {
@@ -95,6 +108,7 @@ export const SocialLoginButton = ({ provider }: SocialLoginButtonProps) => {
           '--button-hover': brand.hover,
           '--button-bd': brand.border,
           maxWidth: 320,
+          opacity: disabled ? 0.5 : undefined,
           margin: '0 auto',
         } as CSSProperties,
         label: {
@@ -103,7 +117,7 @@ export const SocialLoginButton = ({ provider }: SocialLoginButtonProps) => {
         },
       }}
     >
-      {brand.label}
+      {pending ? brand.pendingLabel : brand.label}
     </Button>
   );
 };

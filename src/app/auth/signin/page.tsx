@@ -1,5 +1,5 @@
 import { signIn } from "@/auth";
-import { SocialLoginButton } from "@/components/auth/SocialLoginButton";
+import { SocialLoginForms } from "@/components/auth/SocialLoginForms";
 import { Anchor, Divider, Flex, Paper, Stack, Text, Title } from "@mantine/core";
 import type { Metadata } from "next";
 
@@ -8,6 +8,16 @@ export const metadata: Metadata = {
   description: 'Google 또는 카카오 계정으로 CamelliaLetter에 로그인해요',
 };
 import { Link } from "@/components/ui/Link";
+
+const signInWithGoogle = async () => {
+  'use server';
+  await signIn('google', { redirectTo: '/dashboard' });
+};
+
+const signInWithKakao = async () => {
+  'use server';
+  await signIn('kakao', { redirectTo: '/dashboard' });
+};
 
 const SignInPage = () => {
   return (
@@ -40,25 +50,7 @@ const SignInPage = () => {
             </Text>
           </Stack>
 
-          <Stack gap="sm">
-            <form
-              action={async () => {
-                'use server';
-                await signIn('google', { redirectTo: '/dashboard' });
-              }}
-            >
-              <SocialLoginButton provider="google" />
-            </form>
-
-            <form
-              action={async () => {
-                'use server';
-                await signIn('kakao', { redirectTo: '/dashboard' });
-              }}
-            >
-              <SocialLoginButton provider="kakao" />
-            </form>
-          </Stack>
+          <SocialLoginForms actions={{ google: signInWithGoogle, kakao: signInWithKakao }} />
 
           <Text size="sm" c="dimmed">
             처음 로그인하면 관리자가 계정을 확인한 뒤에 청첩장을 만들 수 있어요.
