@@ -1,5 +1,5 @@
 import { Anchor, AppShell, AppShellHeader, Avatar, Button, Flex, Group, Text } from "@mantine/core";
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { signOut } from "@/auth";
 import type { Session } from "next-auth";
 

@@ -17,7 +17,7 @@ import {
   IconPhoto,
 } from "@tabler/icons-react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/components/ui/Link";
 import { auth } from "@/auth";
 import { Header, HEADER_HEIGHT } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
