@@ -20,6 +20,7 @@ import type { CreateRsvpDto } from "@camellia-letter/shared-types";
 import { CreateRsvpDtoSchema } from "@camellia-letter/shared-types";
 import { useTheme } from "@/contexts/ThemeContext";
 import { withAlpha } from "@/lib/themeUtils";
+import { formatDateKR } from "@/lib/dateUtils";
 
 const ATTENDANCE_OPTIONS: { value: AttendanceStatus; label: string }[] = [
   { value: 'attending', label: '참석' },
@@ -178,7 +179,7 @@ export const RsvpBlock = ({ invitationId, data }: RsvpBlockProps) => {
               )}
               {deadline && (
                 <Text size="xs" ta="center" style={{ color: colors.primary }}>
-                  응답 마감: {new Date(deadline).toLocaleDateString('ko-KR')}
+                  응답 마감: {formatDateKR(deadline)}
                 </Text>
               )}
             </Stack>

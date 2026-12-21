@@ -17,11 +17,6 @@ vi.mock('@/lib/api', () => ({
   trackShare: vi.fn(),
 }));
 
-// Date utils mock
-vi.mock('@/lib/dateUtils', () => ({
-  formatDateKR: () => '2026년 3월 15일',
-}));
-
 describe('ShareButtons', () => {
   const mockProps = {
     invitationId: '1',

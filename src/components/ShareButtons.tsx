@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Button, Stack } from '@mantine/core';
 import { IconCopy } from '@tabler/icons-react';
 import { trackShare } from '@/lib/api';
+import { getKSTParts } from '@/lib/dateUtils';
 import { useToast } from '@/components/ui/Toast';
 import { KAKAO_MARK } from '@/components/auth/SocialLoginButton';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -58,14 +59,12 @@ export const ShareButtons = ({
     const templateId = process.env.NEXT_PUBLIC_KAKAO_TEMPLATE_ID;
 
     // 날짜 형식 포맷팅
-    const date = new Date(weddingDate);
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
+    const parts = getKSTParts(new Date(weddingDate));
+    const month = String(parts.month).padStart(2, '0');
+    const day = String(parts.day).padStart(2, '0');
     const weekdays = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
-    const weekday = weekdays[date.getDay()];
-    const hour = date.getHours();
-    const formattedDateTime = `${year}년 ${month}월 ${day}일 ${weekday} ${hour}시`;
+    const weekday = weekdays[parts.dayOfWeek];
+    const formattedDateTime = `${parts.year}년 ${month}월 ${day}일 ${weekday} ${parts.hours}시`;
 
     // 이미지 URL을 절대 경로로 변환
     let absoluteImageUrl = '';

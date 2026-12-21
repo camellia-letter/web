@@ -8,7 +8,7 @@ import { AnimatedBlock } from "@/components/AnimatedBlock";
 import { ShareButtons } from "@/components/ShareButtons";
 import { CalendarButtons } from "@/components/CalendarButtons";
 import { trackView } from "@/lib/api";
-import { safeParseDate, formatDateKR, formatTimeKR } from "@/lib/dateUtils";
+import { formatDateKR, formatDday, formatTimeKR } from "@/lib/dateUtils";
 import type { Invitation } from "@camellia-letter/shared-types";
 import { withAlpha } from "@/lib/themeUtils";
 import { getInvitationImagePath } from "@/lib/invitationImage";
@@ -244,24 +244,8 @@ const FallbackContent = ({ invitation }: { invitation: Invitation }) => {
 const FallbackDdayCounter = ({ weddingDate }: { weddingDate: string }) => {
   const { colors, borderRadius } = useTheme();
 
-  const wedding = safeParseDate(weddingDate);
-  if (!wedding) return null;
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  wedding.setHours(0, 0, 0, 0);
-
-  const diffTime = wedding.getTime() - today.getTime();
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-  let text = '';
-  if (diffDays > 0) {
-    text = `D-${diffDays}`;
-  } else if (diffDays === 0) {
-    text = 'D-Day';
-  } else {
-    text = `D+${Math.abs(diffDays)}`;
-  }
+  const text = formatDday(weddingDate);
+  if (!text) return null;
 
   return (
     <Paper

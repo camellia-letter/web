@@ -2,7 +2,7 @@
 
 import { Container, Stack, Text } from "@mantine/core";
 import { useTheme } from "@/contexts/ThemeContext";
-import { formatDateKR, safeParseDate } from "@/lib/dateUtils";
+import { formatDateKR, getKSTParts, safeParseDate } from "@/lib/dateUtils";
 
 interface WeddingSummaryBlockProps {
   groomName: string;
@@ -31,8 +31,7 @@ export const WeddingSummaryBlock = ({
   const date = safeParseDate(weddingDate);
   let formattedTime = '';
   if (date) {
-    const hours = date.getHours();
-    const minutes = date.getMinutes();
+    const { hours, minutes } = getKSTParts(date);
     const period = hours < 12 ? '오전' : '오후';
     const displayHour = hours % 12 || 12;
     formattedTime = `${period} ${displayHour}시${minutes > 0 ? ` ${minutes}분` : ''}`;
