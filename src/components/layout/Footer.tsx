@@ -4,16 +4,15 @@ export const Footer = () => {
   return (
     <Box
       component="footer"
-      py={48}
+      py={40}
       px="md"
-      style={{
-        backgroundColor: '#111827',
-        width: '100%',
-      }}
+      w="100%"
+      bg="var(--cl-color-paper)"
+      style={{ borderTop: '1px solid var(--cl-color-line)' }}
     >
-      <Container size="xl">
-        <Text size="sm" ta="center" c="gray.4">
-          &copy; 2026 CamelliaLetter. All rights reserved.
+      <Container size="lg">
+        <Text size="sm" c="dimmed">
+          &copy; 2026 CamelliaLetter
         </Text>
       </Container>
     </Box>

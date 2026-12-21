@@ -11,6 +11,7 @@ import { trackView } from "@/lib/api";
 import { safeParseDate, formatDateKR, formatTimeKR } from "@/lib/dateUtils";
 import type { Invitation } from "@camellia-letter/shared-types";
 import { withAlpha } from "@/lib/themeUtils";
+import { getInvitationImagePath } from "@/lib/invitationImage";
 
 interface ThemedContentProps {
   invitation: Invitation;
@@ -37,10 +38,8 @@ const ThemedContentInner = ({ invitation, invitationUrl }: ThemedContentProps) =
   const { colors, fontFamily, gradientCSS } = useTheme();
   const blocks = invitation.blocks || [];
 
-  // HERO 블록의 첫 번째 이미지를 메인 이미지로 사용
-  const heroBlock = blocks.find((block) => block.type === 'HERO');
-  const mainImageUrl =
-    invitation.mainImageUrl || (heroBlock?.type === 'HERO' ? heroBlock.data.imageUrl : undefined);
+  // 공유 미리보기 사진. 청첩장 페이지 OG 이미지와 같은 규칙이다(절대 경로 변환은 ShareButtons가 한다)
+  const mainImageUrl = getInvitationImagePath(invitation) ?? undefined;
 
   const backgroundStyle = gradientCSS
     ? gradientCSS
@@ -59,6 +58,9 @@ const ThemedContentInner = ({ invitation, invitationUrl }: ThemedContentProps) =
           // Mantine Title·입력 요소는 이 변수를 쓰므로 청첩장 안에서는 사용자가 고른 폰트로 맞춘다
           '--mantine-font-family': fontFamily,
           '--mantine-font-family-headings': fontFamily,
+          // 서비스 화면 행간(1.6)을 청첩장에 적용하지 않고 Mantine 기본값을 유지한다
+          '--mantine-line-height': '1.55',
+          '--mantine-line-height-md': '1.55',
           backgroundColor: colors.background,
         } as React.CSSProperties}
       >

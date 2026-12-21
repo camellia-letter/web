@@ -16,7 +16,8 @@ body {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-maru-buri), 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  /* 서비스 본문 글꼴 토큰(src/styles/theme.ts fontTokens.body)을 Mantine이 내보낸 변수로 쓴다 */
+  font-family: var(--mantine-font-family);
 }
 
 *,

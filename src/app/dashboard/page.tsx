@@ -4,11 +4,11 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: '대시보드 - Camellia Letter',
+  title: '대시보드 - CamelliaLetter',
   description: '내 청첩장을 관리하고 확인하세요',
 };
 import {
-  Alert,
+  Box,
   Button,
   Card,
   Container,
@@ -17,13 +17,13 @@ import {
   SimpleGrid,
   Stack,
   Text,
-  ThemeIcon,
   Title,
 } from "@mantine/core";
 import { IconPlus } from "@tabler/icons-react";
 import { getInvitations, exchangeSessionForJwt, getUserStatus } from "@/lib/api";
 import type { Invitation } from "@camellia-letter/shared-types";
-import { Header } from "@/components/layout/Header";
+import { Header, HEADER_HEIGHT } from "@/components/layout/Header";
+import { InvitationCover } from "@/components/dashboard/InvitationCover";
 import { PendingApprovalScreen } from "@/components/auth/PendingApprovalScreen";
 import { RejectedScreen } from "@/components/auth/RejectedScreen";
 
@@ -64,25 +64,25 @@ const InvitationCard = ({ invitation, adminUrl, baseUrl, adminJwt }: InvitationC
     : `${baseUrl}/invitation/${invitation.id}`;
 
   return (
-    <Card withBorder radius="xl" shadow="sm" padding={0} style={{ overflow: 'hidden' }}>
+    <Card
+      withBorder
+      radius="lg"
+      padding={0}
+      style={{ overflow: 'hidden', borderColor: 'var(--cl-color-line)' }}
+    >
       <Stack gap={0}>
-        <Paper
-          radius={0}
-          px="xl"
-          py="lg"
-          style={{ background: 'linear-gradient(135deg, #ec4899 0%, #7c3aed 100%)' }}
-        >
-          <Stack gap={4}>
-            <Title order={3} c="white" size="h4">
-              {invitation.groomName} & {invitation.brideName}
-            </Title>
-            <Text c="rgba(255,255,255,0.8)" size="sm">
-              {formatDate(invitation.weddingDate)} · {getDday(invitation.weddingDate)}
-            </Text>
-          </Stack>
-        </Paper>
+        <InvitationCover invitation={invitation} baseUrl={baseUrl} />
 
-        <Stack gap="lg" p="xl">
+        <Stack gap={4} px="lg" pt="lg">
+          <Title order={3} size="h4" fw={600} c="var(--cl-color-ink)">
+            {invitation.groomName} & {invitation.brideName}
+          </Title>
+          <Text c="dimmed" size="sm">
+            {formatDate(invitation.weddingDate)} · {getDday(invitation.weddingDate)}
+          </Text>
+        </Stack>
+
+        <Stack gap="lg" p="lg">
           <Stack gap={4}>
             <Text size="sm" c="dimmed">
               예식장
@@ -90,40 +90,34 @@ const InvitationCard = ({ invitation, adminUrl, baseUrl, adminJwt }: InvitationC
             <Text fw={600}>{invitation.venue}</Text>
           </Stack>
 
-          <SimpleGrid cols={2} spacing="md">
-            <Paper radius="lg" p="md" bg="gray.0">
-              <Stack gap={2} align="center">
-                <Text fw={700} size="xl">
-                  {invitation.viewCount || 0}
-                </Text>
-                <Text size="xs" c="dimmed">
-                  조회수
-                </Text>
-              </Stack>
-            </Paper>
-            <Paper radius="lg" p="md" bg="gray.0">
-              <Stack gap={2} align="center">
-                <Text fw={700} size="xl">
-                  {invitation.shareCount || 0}
-                </Text>
-                <Text size="xs" c="dimmed">
-                  공유수
-                </Text>
-              </Stack>
-            </Paper>
+          <SimpleGrid component="dl" cols={2} spacing="md" m={0}>
+            <Box>
+              <Text component="dt" size="sm" c="dimmed">
+                조회수
+              </Text>
+              <Text component="dd" m={0} fw={600} size="lg" c="var(--cl-color-ink)">
+                {invitation.viewCount || 0}
+              </Text>
+            </Box>
+            <Box>
+              <Text component="dt" size="sm" c="dimmed">
+                공유수
+              </Text>
+              <Text component="dd" m={0} fw={600} size="lg" c="var(--cl-color-ink)">
+                {invitation.shareCount || 0}
+              </Text>
+            </Box>
           </SimpleGrid>
 
           {invitation.slug && (
-            <Paper radius="lg" p="md" bg="gray.0">
-              <Stack gap={4}>
-                <Text size="xs" c="dimmed">
-                  청첩장 URL
-                </Text>
-                <Text ff="monospace" size="sm" lineClamp={1}>
-                  /invitation/{invitation.slug}
-                </Text>
-              </Stack>
-            </Paper>
+            <Stack gap={4}>
+              <Text size="sm" c="dimmed">
+                청첩장 URL
+              </Text>
+              <Text ff="monospace" size="sm" lineClamp={1}>
+                /invitation/{invitation.slug}
+              </Text>
+            </Stack>
           )}
 
           <Flex gap="sm">
@@ -132,7 +126,6 @@ const InvitationCard = ({ invitation, adminUrl, baseUrl, adminJwt }: InvitationC
               href={invitationUrl}
               target="_blank"
               variant="default"
-              radius="md"
               style={{ flex: 1 }}
             >
               미리보기
@@ -141,9 +134,6 @@ const InvitationCard = ({ invitation, adminUrl, baseUrl, adminJwt }: InvitationC
               component={Link}
               href={editorUrl}
               target="_blank"
-              radius="md"
-              variant="gradient"
-              gradient={{ from: 'pink', to: 'grape', deg: 135 }}
               style={{ flex: 1 }}
             >
               편집하기
@@ -159,31 +149,19 @@ const EmptyState = ({ adminUrl, adminJwt }: { adminUrl: string; adminJwt?: strin
   const createUrl = adminJwt ? `${adminUrl}?jwt=${adminJwt}` : adminUrl;
 
   return (
-    <Paper withBorder radius="xl" p="xl">
-      <Stack gap="md" align="center" maw={420} mx="auto">
-        <ThemeIcon
-          size={64}
-          radius="xl"
-          variant="gradient"
-          gradient={{ from: 'pink', to: 'grape', deg: 135 }}
-        >
-          <IconPlus size={32} stroke={1.8} />
-        </ThemeIcon>
-        <Stack gap={6} align="center">
-          <Title order={2} ta="center">
+    <Paper withBorder radius="lg" p="xl" style={{ borderColor: 'var(--cl-color-line)' }}>
+      <Stack gap="md" align="flex-start" maw={480}>
+        <Stack gap={6}>
+          <Title order={2} size="h3" fw={600} c="var(--cl-color-ink)">
             첫 청첩장을 만들어보세요
           </Title>
-          <Text c="dimmed" ta="center">
-            드래그 앤 드롭으로 쉽게 만들고, 테마로 꾸미고, 링크로 공유하세요
-          </Text>
+          <Text c="dimmed">블록을 추가하고 순서를 정한 뒤, 링크를 카카오톡으로 보내세요.</Text>
         </Stack>
         <Button
           component={Link}
           href={createUrl}
           target="_blank"
-          radius="md"
-          variant="gradient"
-          gradient={{ from: 'pink', to: 'grape', deg: 135 }}
+          leftSection={<IconPlus size={18} stroke={1.8} />}
         >
           청첩장 만들기
         </Button>
@@ -222,7 +200,7 @@ const DashboardPage = async () => {
   const invitations = await getInvitations(adminJwt);
 
   return (
-    <Flex direction="column" style={{ minHeight: '100vh', backgroundColor: '#f8fafc' }}>
+    <Flex direction="column" mih="100vh" pt={HEADER_HEIGHT} bg="var(--cl-color-paper)">
       <Header variant="dashboard" session={session} />
 
       <Container size="xl" py={48} style={{ flex: 1, width: '100%' }}>
@@ -234,7 +212,9 @@ const DashboardPage = async () => {
             wrap="wrap"
           >
             <Stack gap={6}>
-              <Title order={1}>내 청첩장</Title>
+              <Title order={1} size="1.75rem" fw={600} c="var(--cl-color-ink)">
+                내 청첩장
+              </Title>
               <Text c="dimmed">
                 {invitations.length > 0
                   ? `총 ${invitations.length}개의 청첩장`
@@ -246,9 +226,6 @@ const DashboardPage = async () => {
                 component={Link}
                 href={adminJwt ? `${adminUrl}?jwt=${adminJwt}` : adminUrl}
                 target="_blank"
-                radius="md"
-                variant="gradient"
-                gradient={{ from: 'pink', to: 'grape', deg: 135 }}
                 leftSection={<IconPlus size={18} stroke={1.8} />}
               >
                 새 청첩장
@@ -271,11 +248,6 @@ const DashboardPage = async () => {
           ) : (
             <EmptyState adminUrl={adminUrl} adminJwt={adminJwt} />
           )}
-
-          <Alert color="blue" radius="lg" variant="light" title="청첩장 관리 팁">
-            에디터에서 블록을 추가하고, 테마를 변경하고, 방명록과 RSVP를 관리할 수 있습니다. 청첩장
-            링크를 복사해서 카카오톡이나 문자로 공유해보세요.
-          </Alert>
         </Stack>
       </Container>
     </Flex>

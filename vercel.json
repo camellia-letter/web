@@ -1,4 +1,7 @@
 {
+  "git": {
+    "deploymentEnabled": false
+  },
   "framework": "nextjs",
-  "installCommand": "bash setup-npmrc.sh && npm install"
+  "installCommand": "bash setup-npmrc.sh && npm ci"
 }

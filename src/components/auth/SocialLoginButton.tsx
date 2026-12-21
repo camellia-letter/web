@@ -98,7 +98,6 @@ export const SocialLoginButton = ({ provider }: SocialLoginButtonProps) => {
           margin: '0 auto',
         } as CSSProperties,
         label: {
-          fontFamily: 'var(--font-noto-sans)',
           fontSize: 15,
           fontWeight: 600,
         },
