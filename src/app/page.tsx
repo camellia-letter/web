@@ -19,7 +19,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { auth } from "@/auth";
-import { Header } from "@/components/layout/Header";
+import { Header, HEADER_HEIGHT } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
 const blockGroups = [
@@ -60,10 +60,7 @@ const blockGroups = [
 ];
 
 // 운영에 공개된 샘플 청첩장
-const sampleInvitations = [
-  { href: '/invitation/sample', label: '샘플 1 보기' },
-  { href: '/invitation/azalea', label: '샘플 2 보기' },
-];
+const SAMPLE_INVITATION_HREF = '/invitation/sample';
 
 const Home = async () => {
   const session = await auth();
@@ -72,7 +69,7 @@ const Home = async () => {
     <>
       <Header variant="landing" session={session} />
 
-      <Box component="main" pt="4rem">
+      <Box component="main" pt={HEADER_HEIGHT}>
         <Box component="section" bg="var(--cl-color-paper)">
           <Container size="lg" py={{ base: '4rem', md: '6rem' }}>
             <Flex
@@ -85,7 +82,6 @@ const Home = async () => {
                 <Title
                   order={1}
                   size="clamp(2rem, 5vw, 3rem)"
-                  ff="var(--font-maru-buri)"
                   fw={600}
                   lh={1.25}
                   c="var(--cl-color-ink)"
@@ -99,20 +95,16 @@ const Home = async () => {
                 <Button component={Link} href="/auth/signin" size="lg" mt="sm">
                   청첩장 만들기
                 </Button>
-                <Group gap="md">
-                  {sampleInvitations.map((sample) => (
-                    <Anchor key={sample.href} component={Link} href={sample.href} fw={500}>
-                      {sample.label}
-                    </Anchor>
-                  ))}
-                </Group>
+                <Anchor component={Link} href={SAMPLE_INVITATION_HREF} fw={500}>
+                  샘플 보기
+                </Anchor>
               </Stack>
 
               <Box component="figure" m={0} w={{ base: '100%', xs: 300 }} maw={300}>
                 <Text component="figcaption" size="sm" fw={500} c="var(--cl-color-ink-muted)" mb="xs">
                   샘플
                 </Text>
-                <Anchor component={Link} href={sampleInvitations[0].href} display="block">
+                <Anchor component={Link} href={SAMPLE_INVITATION_HREF} display="block">
                   <Image
                     src="/landing/sample-invitation.webp"
                     width={775}
@@ -138,7 +130,6 @@ const Home = async () => {
             <Title
               order={2}
               size="1.75rem"
-              ff="var(--font-maru-buri)"
               fw={600}
               c="var(--cl-color-ink)"
             >

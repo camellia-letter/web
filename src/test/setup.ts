@@ -49,11 +49,6 @@ vi.mock('@/lib/fonts', () => ({
     className: 'font-maru-buri',
     variable: '--font-maru-buri',
   },
-  notoSans: {
-    style: { fontFamily: 'Noto Sans KR, sans-serif' },
-    className: 'font-noto-sans',
-    variable: '--font-noto-sans',
-  },
   notoSerif: {
     style: { fontFamily: 'Noto Serif KR, serif' },
     className: 'font-noto-serif',
