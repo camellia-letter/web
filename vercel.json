@@ -3,5 +3,6 @@
     "deploymentEnabled": false
   },
   "framework": "nextjs",
+  "regions": ["icn1"],
   "installCommand": "bash setup-npmrc.sh && npm ci"
 }
