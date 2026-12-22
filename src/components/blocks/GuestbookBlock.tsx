@@ -49,8 +49,16 @@ export const GuestbookBlock = ({ invitationId }: GuestbookBlockProps) => {
   }, [invitationId]);
 
   useEffect(() => {
-    loadGuestbooks();
-  }, [loadGuestbooks]);
+    let ignore = false;
+    getGuestbooks(invitationId).then((data) => {
+      if (ignore) return;
+      setGuestbooks(data);
+      setIsLoading(false);
+    });
+    return () => {
+      ignore = true;
+    };
+  }, [invitationId]);
 
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {

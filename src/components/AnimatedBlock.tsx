@@ -1,7 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useReducedMotion } from "@mantine/hooks";
+
+const subscribeNothing = () => () => {};
+const hasIntersectionObserver = () => typeof IntersectionObserver !== 'undefined';
+// 서버에서는 지원한다고 보고 숨긴 채 그려, 지원하는 브라우저에서 hydration 결과가 같게 한다
+const assumeIntersectionObserver = () => true;
 
 interface AnimatedBlockProps {
   children: React.ReactNode;
@@ -17,13 +22,16 @@ export const AnimatedBlock = ({
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const reduceMotion = useReducedMotion();
+  // IntersectionObserver를 지원하지 않는 환경에서는 숨긴 채로 남지 않도록 바로 보여준다
+  const canObserve = useSyncExternalStore(
+    subscribeNothing,
+    hasIntersectionObserver,
+    assumeIntersectionObserver,
+  );
+  const isShown = isVisible || !canObserve;
 
   useEffect(() => {
-    // IntersectionObserver를 지원하지 않는 환경에서는 숨긴 채로 남지 않도록 바로 보여준다
-    if (typeof IntersectionObserver === 'undefined') {
-      setIsVisible(true);
-      return;
-    }
+    if (!canObserve) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -43,7 +51,7 @@ export const AnimatedBlock = ({
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [canObserve]);
 
   const getAnimationStyle = (): React.CSSProperties => {
     // 감소 모션 설정에서는 전환 없이 결과를 바로 보여준다
@@ -57,7 +65,7 @@ export const AnimatedBlock = ({
       transitionTimingFunction: 'ease-out',
     };
 
-    if (!isVisible) {
+    if (!isShown) {
       switch (animation) {
         case 'fade-up':
           return { ...baseStyle, opacity: 0, transform: 'translateY(0.75rem)' };
