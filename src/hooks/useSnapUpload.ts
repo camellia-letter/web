@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { uploadSnaps, getSnapCount } from '@/lib/snap.api';
 import {
   SNAP_CONSTANTS,
@@ -83,6 +83,9 @@ export const useSnapUpload = (invitationId: string) => {
     setSelectedFiles((prev) => prev.filter((_, i) => i !== index));
   }, []);
 
+  // 실패한 파일 재시도는 그때의 최신 upload를 부른다
+  const retryUploadRef = useRef<(files: File[]) => void>(() => {});
+
   // 업로드 실행
   const upload = useCallback(
     async (filesToUpload?: File[]) => {
@@ -145,7 +148,7 @@ export const useSnapUpload = (invitationId: string) => {
             );
             // 자동 재시도 로직 (1회)
             setTimeout(() => {
-              upload(failedFileObjects);
+              retryUploadRef.current(failedFileObjects);
             }, 2000);
           }
         } else {
@@ -172,6 +175,10 @@ export const useSnapUpload = (invitationId: string) => {
       fetchCount,
     ],
   );
+
+  useEffect(() => {
+    retryUploadRef.current = upload;
+  }, [upload]);
 
   return {
     count,
