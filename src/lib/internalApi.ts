@@ -1,3 +1,5 @@
+import "server-only";
+
 /**
  * web 서버만 부를 수 있는 api 엔드포인트(auth/oauth-signin, auth/status)에 붙이는 인증 헤더
  *

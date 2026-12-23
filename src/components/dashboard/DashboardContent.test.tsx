@@ -15,8 +15,11 @@ vi.mock("@/auth", () => ({
   signOut: vi.fn(),
 }));
 
-vi.mock("@/lib/api", () => ({
+vi.mock("@/lib/serverApi", () => ({
   getUserStatus: vi.fn().mockResolvedValue({ status: "APPROVED" }),
+}));
+
+vi.mock("@/lib/api", () => ({
   exchangeSessionForJwt: vi.fn().mockResolvedValue(null),
   getInvitations: vi.fn().mockResolvedValue([]),
 }));

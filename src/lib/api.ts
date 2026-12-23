@@ -2,10 +2,8 @@ import { cache } from "react";
 import type { Invitation, InvitationStats } from "@camellia-letter/shared-types";
 import type { GuestBook, CreateGuestBookDto } from "@camellia-letter/shared-types";
 import type { Rsvp, CreateRsvpDto } from "@camellia-letter/shared-types";
-import type { UserStatusInfo } from "@/types/auth.types";
-import { internalApiHeaders } from "@/lib/internalApi";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4002';
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4002';
 const isDev = process.env.NODE_ENV === 'development';
 const DEFAULT_TIMEOUT_MS = 10_000;
 
@@ -15,7 +13,7 @@ export const logError = (message: string, error: unknown) => {
   }
 };
 
-const fetchWithTimeout = (
+export const fetchWithTimeout = (
   url: string,
   options?: RequestInit & { next?: { revalidate?: number } },
   timeoutMs = DEFAULT_TIMEOUT_MS,
@@ -288,31 +286,6 @@ export const exchangeSessionForJwt = async (
     return data.accessToken ?? null;
   } catch (error) {
     logError('Failed to exchange session for JWT:', error);
-    return null;
-  }
-};
-
-// 서버 컴포넌트 전용: api가 INTERNAL_API_SECRET 헤더를 요구한다
-export const getUserStatus = async (userId: string): Promise<UserStatusInfo | null> => {
-  try {
-    const res = await fetchWithTimeout(`${API_URL}/api/auth/status?userId=${encodeURIComponent(userId)}`, {
-      cache: 'no-store',
-      headers: internalApiHeaders(),
-    });
-
-    if (!res.ok) {
-      return null;
-    }
-
-    const contentType = res.headers.get('content-type');
-    if (!contentType?.includes('application/json')) {
-      logError('Failed to fetch user status:', new Error(`Expected JSON but got ${contentType}`));
-      return null;
-    }
-
-    return res.json();
-  } catch (error) {
-    logError('Failed to fetch user status:', error);
     return null;
   }
 };
