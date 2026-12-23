@@ -56,6 +56,18 @@ const SignInPage = () => {
             처음 로그인하면 관리자가 계정을 확인한 뒤에 청첩장을 만들 수 있어요.
           </Text>
 
+          <Text size="xs" c="dimmed">
+            로그인하면{' '}
+            <Anchor component={Link} href="/terms" size="xs" c="inherit" underline="always">
+              이용약관
+            </Anchor>
+            과{' '}
+            <Anchor component={Link} href="/privacy" size="xs" c="inherit" underline="always">
+              개인정보처리방침
+            </Anchor>
+            에 동의하는 것으로 봐요.
+          </Text>
+
           <Divider color="var(--cl-color-line)" />
 
           <Anchor component={Link} href="/" c="dimmed" size="sm">
