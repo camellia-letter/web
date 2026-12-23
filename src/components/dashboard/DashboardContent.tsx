@@ -13,7 +13,8 @@ import {
   Title,
 } from "@mantine/core";
 import { IconPlus } from "@tabler/icons-react";
-import { getInvitations, exchangeSessionForJwt, getUserStatus } from "@/lib/api";
+import { getInvitations, exchangeSessionForJwt } from "@/lib/api";
+import { getUserStatus } from "@/lib/serverApi";
 import type { Invitation } from "@camellia-letter/shared-types";
 import { Header, HEADER_HEIGHT } from "@/components/layout/Header";
 import { InvitationCover } from "@/components/dashboard/InvitationCover";
