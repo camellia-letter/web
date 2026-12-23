@@ -1,6 +1,7 @@
 import { Button, Container, Paper, Stack, Title, Text, ThemeIcon } from "@mantine/core";
 import { IconClock } from "@tabler/icons-react";
 import { signOut } from "@/auth";
+import { SupportContact } from "@/components/layout/SupportContact";
 
 export const PendingApprovalScreen = () => {
   return (
@@ -23,6 +24,8 @@ export const PendingApprovalScreen = () => {
           <Text size="sm" c="dimmed" ta="center">
             관리자가 확인하면 이 페이지에서 바로 시작할 수 있어요.
           </Text>
+
+          <SupportContact prefix="궁금한 점은" />
 
           <form
             action={async () => {
