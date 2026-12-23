@@ -1,6 +1,7 @@
 import { Button, Container, Paper, Stack, Title, Text, ThemeIcon } from "@mantine/core";
 import { IconX } from "@tabler/icons-react";
 import { signOut } from "@/auth";
+import { SupportContact } from "@/components/layout/SupportContact";
 
 interface RejectedScreenProps {
   reason?: string;
@@ -25,6 +26,8 @@ export const RejectedScreen = ({ reason }: RejectedScreenProps) => {
               </Text>
             )}
           </Stack>
+
+          <SupportContact prefix="다시 확인이 필요하면" />
 
           <form
             action={async () => {

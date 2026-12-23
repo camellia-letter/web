@@ -1,4 +1,5 @@
-import { Box, Container, Text } from "@mantine/core";
+import { Box, Container, Group, Text } from "@mantine/core";
+import { SupportContact } from "./SupportContact";
 
 export const Footer = () => {
   return (
@@ -11,9 +12,12 @@ export const Footer = () => {
       style={{ borderTop: '1px solid var(--cl-color-line)' }}
     >
       <Container size="lg">
-        <Text size="sm" c="dimmed">
-          &copy; 2026 CamelliaLetter
-        </Text>
+        <Group justify="space-between" gap="xs">
+          <Text size="sm" c="dimmed">
+            &copy; 2026 CamelliaLetter
+          </Text>
+          <SupportContact />
+        </Group>
       </Container>
     </Box>
   );

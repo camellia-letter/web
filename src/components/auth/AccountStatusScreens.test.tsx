@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { MantineProvider } from "@mantine/core";
 import { PendingApprovalScreen } from "./PendingApprovalScreen";
 import { RejectedScreen } from "./RejectedScreen";
+import { SUPPORT_EMAIL } from "@/constants/contact.constants";
 
 vi.mock('@/auth', () => ({
   signOut: vi.fn(),
@@ -25,6 +26,17 @@ describe('PendingApprovalScreen', () => {
     renderWithProvider(<PendingApprovalScreen />);
 
     expect(screen.getByRole('button', { name: '로그아웃' })).toBeInTheDocument();
+  });
+});
+
+describe('문의 이메일', () => {
+  it.each([
+    ['승인 대기', <PendingApprovalScreen key="pending" />],
+    ['거절', <RejectedScreen key="rejected" reason="정보 부족" />],
+  ])('%s 화면에 메일 링크로 보여준다', (_, ui) => {
+    renderWithProvider(ui);
+
+    expect(screen.getByRole('link', { name: SUPPORT_EMAIL })).toHaveAttribute('href', `mailto:${SUPPORT_EMAIL}`);
   });
 });
 
