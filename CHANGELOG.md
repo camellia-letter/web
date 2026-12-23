@@ -17,6 +17,7 @@ camellia-letter web의 주요 변경을 날짜순으로 적는다. 새 변경은
 ### 의존성과 구조
 - React 19로 올렸다 (#65)
 - 서버 전용 api 호출을 `server-only` 모듈(`src/lib/serverApi.ts`)로 분리했다 (#68)
+- 전이 의존성 es-toolkit을 1.54.0으로 올려 `npm audit` high 취약점을 없앴다 (#74)
 
 ## 2026-12-22
 - ESLint 9 flat config(`eslint.config.mjs`)로 전환했다 (#64)
